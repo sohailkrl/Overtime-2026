@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Over Time 2026</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { background: #f4f4f5; color: #18181b; padding: 10px; }
+    .app { max-width: 520px; margin: 0 auto; }
+    .header { background: #18181b; color: #fff; padding: 12px 14px; border-radius: 10px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; }
+    .header h1 { font-size: 16px; font-weight: 700; }
+    .tabs { display: flex; gap: 6px; margin-bottom: 10px; }
+    .tab { flex: 1; padding: 9px; border: 1px solid #d4d4d8; background: #fff; color: #18181b; border-radius: 8px; font-weight: 700; font-size: 13px; cursor: pointer; }
+    .tab.active { background: #18181b; color: #fff; border-color: #18181b; }
+    .search-box { width: 100%; padding: 10px 12px; border: 1px solid #d4d4d8; border-radius: 8px; font-size: 14px; background: #fff; color: #000; margin-bottom: 10px; }
+    .card { background: #fff; border: 1px solid #e4e4e7; border-radius: 10px; padding: 12px; margin-bottom: 8px; cursor: pointer; }
+    .card-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }
+    .name { font-size: 15px; font-weight: 700; color: #000; }
+    .badge { font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 99px; background: #e4e4e7; color: #18181b; }
+    .badge.gen { background: #dbeafe; color: #1e40af; }
+    .meta { font-size: 12px; color: #52525b; margin-bottom: 6px; }
+    .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; text-align: center; }
+    .stat { background: #f4f4f5; border-radius: 6px; padding: 5px 3px; }
+    .stat small { display: block; font-size: 10px; color: #52525b; }
+    .stat strong { font-size: 13px; color: #000; }
+    .stat.pay strong { color: #15803d; }
+    .modal-bg { position: fixed; inset: 0; background: rgba(0,0,0,0.45); display: none; align-items: flex-end; justify-content: center; z-index: 50; }
+    .modal-bg.open { display: flex; }
+    .modal { background: #fff; width: 100%; max-width: 520px; border-radius: 14px 14px 0 0; padding: 14px; max-height: 90vh; overflow-y: auto; }
+    .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+    .close-btn { border: none; background: #e4e4e7; width: 30px; height: 30px; border-radius: 50%; font-size: 16px; cursor: pointer; }
+    .days-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; margin: 10px 0; }
+    .day-btn { padding: 7px 2px; border: 1px solid #d4d4d8; border-radius: 7px; background: #fff; font-size: 11px; text-align: center; cursor: pointer; }
+    .day-btn.selected { border: 2px solid #18181b; background: #f4f4f5; font-weight: 700; }
+    .day-btn.filled { background: #dcfce7; border-color: #86efac; }
+    .codes { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin: 10px 0; }
+    .code-btn { padding: 9px 4px; border: 1px solid #d4d4d8; border-radius: 8px; background: #f4f4f5; font-weight: 700; font-size: 12px; cursor: pointer; }
+    .code-btn:active { background: #18181b; color: #fff; }
+    .input-row { display: flex; gap: 6px; margin-top: 8px; }
+    .input-row input { flex: 1; padding: 10px; border: 1px solid #d4d4d8; border-radius: 8px; font-size: 14px; }
+    .save-btn { padding: 10px 16px; background: #18181b; color: #fff; border: none; border-radius: 8px; font-weight: 700; cursor: pointer; }
+    .msg { font-size: 12px; margin-top: 8px; text-align: center; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div class="header">
+      <h1>Over Time 2026</h1>
+      <button class="tab" style="flex:0; padding:6px 10px;" onclick="loadData()">↻</button>
+    </div>
+
+    <div class="tabs">
+      <button class="tab active" id="tab-Tech" onclick="switchTab('Tech')">Tech</button>
+      <button class="tab" id="tab-GA" onclick="switchTab('GA')">GA</button>
+    </div>
+
+    <input type="text" id="search" class="search-box" placeholder="Search P.No., Name, Duty Place, Shift..." oninput="renderList()" />
+    <div id="list">Loading...</div>
+  </div>
+
+  <div class="modal-bg" id="modalBg">
+    <div class="modal">
+      <div class="modal-head">
+        <div>
+          <div class="name" id="mName"></div>
+          <div class="meta" id="mMeta"></div>
+        </div>
+        <button class="close-btn" onclick="closeModal()">×</button>
+      </div>
+
+      <div class="stats" id="mStats"></div>
+
+      <div style="font-size:12px; font-weight:700; margin-top:10px;">Select Day (1–31):</div>
+      <div class="days-grid" id="daysGrid"></div>
+
+      <div style="font-size:12px; font-weight:700;">Quick Overtime Codes (Day <span id="selDayLabel">1</span>):</div>
+      <div class="codes">
+        <button class="code-btn" onclick="saveCode('m')">M = 6</button>
+        <button class="code-btn" onclick="saveCode('e')">E = 6</button>
+        <button class="code-btn" onclick="saveCode('n')">N = 12</button>
+        <button class="code-btn" onclick="saveCode('me')">ME = 12</button>
+        <button class="code-btn" onclick="saveCode('en')">EN = 18</button>
+        <button class="code-btn" onclick="saveCode('mn')">MN = 18</button>
+        <button class="code-btn" onclick="saveCode('men')">MEN = 24</button>
+        <button class="code-btn" style="color:#b91c1c;" onclick="saveCode('')">Clear</button>
+      </div>
+
+      <div class="input-row">
+        <input type="text" id="customInput" placeholder="Custom code or hours (e.g. 8, me)" />
+        <button class="save-btn" onclick="saveCustom()">Save</button>
+      </div>
+      <div class="msg" id="saveMsg"></div>
+    </div>
+  </div>
+
+  <script>
+    const API_URL = 'https://script.google.com/macros/s/AKfycbyfLT7LhdPg_Yw_f3yHqq8SuOIW9StyNNoZOYy6skatAXmxCWZFIC5qWtUJvI-Nltrb/exec';
+    let allData = { Tech: [], GA: [] };
+    let currentTab = 'Tech';
+    let selectedStaff = null;
+    let selectedDay = new Date().getDate();
+
+    async function loadData() {
+      document.getElementById('list').innerHTML = '<div class="meta" style="text-align:center;">Loading from Google Sheet...</div>';
+      try {
+        const res = await fetch(API_URL);
+        const json = await res.json();
+        if (json.ok) {
+          allData = json.data;
+          renderList();
+        } else {
+          document.getElementById('list').innerHTML = '<div class="meta" style="color:#b91c1c;">API error: ' + (json.error || 'Unknown') + '</div>';
+        }
+      } catch (err) {
+        document.getElementById('list').innerHTML = '<div class="meta" style="color:#b91c1c;">Error loading data. Check Web App access (Anyone) and deployment version.</div>';
+      }
+    }
+
+    function switchTab(tab) {
+      currentTab = tab;
+      document.getElementById('tab-Tech').classList.toggle('active', tab === 'Tech');
+      document.getElementById('tab-GA').classList.toggle('active', tab === 'GA');
+      renderList();
+    }
+
+    function renderList() {
+      const q = document.getElementById('search').value.trim().toLowerCase();
+      const items = (allData[currentTab] || []).filter(s =>
+        !q ||
+        s.pno.toLowerCase().includes(q) ||
+        s.name.toLowerCase().includes(q) ||
+        s.dutyPlace.toLowerCase().includes(q) ||
+        s.shift.toLowerCase().includes(q)
+      );
+
+      if (!items.length) {
+        document.getElementById('list').innerHTML = '<div class="meta" style="text-align:center;">No record found.</div>';
+        return;
+      }
+
+      document.getElementById('list').innerHTML = items.map(s => {
+        const isGen = s.shift.trim().toLowerCase() === 'general';
+        const max = isGen ? 64 : 32;
+        return `
+          <div class="card" onclick="openModal(${s.row})">
+            <div class="card-top">
+              <span class="name">${s.name}</span>
+              <span class="badge ${isGen ? 'gen' : ''}">${s.shift || '-'} (Max ${max})</span>
+            </div>
+            <div class="meta">P.No: ${s.pno} • ${s.desig} • ${s.dutyPlace}</div>
+            <div class="stats">
+              <div class="stat"><small>Prev</small><strong>${s.prev}</strong></div>
+              <div class="stat"><small>Month</small><strong>${s.thisMonth}</strong></div>
+              <div class="stat pay"><small>Payable</small><strong>${s.payable}</strong></div>
+              <div class="stat"><small>Next Rem</small><strong>${s.remaining}</strong></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function openModal(row) {
+      selectedStaff = (allData[currentTab] || []).find(s => s.row === row);
+      if (!selectedStaff) return;
+      document.getElementById('mName').textContent = selectedStaff.name;
+      document.getElementById('mMeta').textContent = `P.No: ${selectedStaff.pno} • ${selectedStaff.shift} Shift • ${selectedStaff.dutyPlace}`;
+      document.getElementById('saveMsg').textContent = '';
+      updateModalStats();
+      renderDays();
+      document.getElementById('modalBg').classList.add('open');
+    }
+
+    function closeModal() {
+      document.getElementById('modalBg').classList.remove('open');
+    }
+
+    function updateModalStats() {
+      const s = selectedStaff;
+      document.getElementById('mStats').innerHTML = `
+        <div class="stat"><small>Prev</small><strong>${s.prev}</strong></div>
+        <div class="stat"><small>This Month</small><strong>${s.thisMonth}</strong></div>
+        <div class="stat pay"><small>Payable</small><strong>${s.payable}</strong></div>
+        <div class="stat"><small>Remaining</small><strong>${s.remaining}</strong></div>
+      `;
+    }
+
+    function renderDays() {
+      document.getElementById('selDayLabel').textContent = selectedDay;
+      let html = '';
+      for (let d = 1; d <= 31; d++) {
+        const val = selectedStaff.days[d - 1];
+        const hasVal = val !== '' && val !== null && val !== undefined;
+        html += `<button class="day-btn ${d === selectedDay ? 'selected' : ''} ${hasVal ? 'filled' : ''}" onclick="selectDay(${d})">${d}<br><strong>${hasVal ? val : '-'}</strong></button>`;
+      }
+      document.getElementById('daysGrid').innerHTML = html;
+      const cur = selectedStaff.days[selectedDay - 1];
+      document.getElementById('customInput').value = cur !== undefined && cur !== null ? cur : '';
+    }
+
+    function selectDay(d) {
+      selectedDay = d;
+      renderDays();
+    }
+
+    function saveCustom() {
+      saveCode(document.getElementById('customInput').value.trim());
+    }
+
+    async function saveCode(val) {
+      if (!selectedStaff) return;
+      const msg = document.getElementById('saveMsg');
+      msg.style.color = '#52525b';
+      msg.textContent = 'Saving to Google Sheet...';
+
+      try {
+        const res = await fetch(API_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({
+            sheet: currentTab,
+            row: selectedStaff.row,
+            day: selectedDay,
+            value: val
+          })
+        });
+        const json = await res.json();
+        if (json.ok) {
+          selectedStaff.days[selectedDay - 1] = json.hours;
+          selectedStaff.payable = json.payable;
+          selectedStaff.thisMonth = json.thisMonth;
+          selectedStaff.total = json.total;
+          selectedStaff.remaining = json.remaining;
+          updateModalStats();
+          renderDays();
+          renderList();
+          msg.style.color = '#15803d';
+          msg.textContent = `Saved Day ${selectedDay} = ${json.hours === '' ? 'Cleared' : json.hours + ' hrs'}`;
+        } else {
+          msg.style.color = '#b91c1c';
+          msg.textContent = 'Error: ' + json.error;
+        }
+      } catch (e) {
+        msg.style.color = '#b91c1c';
+        msg.textContent = 'Connection error. Try again.';
+      }
+    }
+
+    loadData();
+  </script>
+</body>
+</html>
