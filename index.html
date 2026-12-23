@@ -3,138 +3,137 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Overtime 2027 — Roster &amp; Hours</title>
+  <title>Overtime 2027</title>
   <style>
     :root {
-      --bg: #f1f5f9;
+      --bg: #eef2ff;
       --surface: #ffffff;
       --surface-2: #f8fafc;
       --ink: #0f172a;
       --muted: #475569;
       --line: #cbd5e1;
-      --navy: #1e293b;
-      --accent: #0f766e;
-      --accent-soft: #f0fdfa;
-      --ok: #166534;
+      --indigo: #312e81;
+      --blue: #0284c7;
+      --teal: #0d9488;
+      --teal-soft: #ccfbf1;
+      --amber: #d97706;
+      --amber-soft: #fef3c7;
+      --ok: #15803d;
       --ok-soft: #dcfce7;
-      --warn: #92400e;
-      --warn-soft: #fef3c7;
-      --danger: #991b1b;
+      --danger: #b91c1c;
       --danger-soft: #fee2e2;
-      --radius: 12px;
-      --shadow: 0 1px 3px rgba(15, 23, 42, 0.08), 0 8px 24px rgba(15, 23, 42, 0.05);
+      --radius: 13px;
+      --shadow: 0 4px 16px rgba(15, 23, 42, 0.07);
     }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
     html, body { max-width: 100%; overflow-x: hidden; }
-    body { background: var(--bg); color: var(--ink); min-height: 100vh; padding: 18px; font-size: 15px; line-height: 1.45; }
+    body {
+      background: linear-gradient(180deg, #e0e7ff 0%, #f1f5f9 45%, #ecfdf5 100%);
+      color: var(--ink); min-height: 100vh; padding: 18px; font-size: 15px; line-height: 1.45;
+    }
     .app { width: 100%; max-width: 1380px; margin: 0 auto; min-width: 0; }
 
     .header {
-      background: var(--navy); color: #f8fafc;
-      padding: 16px 20px; border-radius: var(--radius); margin-bottom: 14px;
+      background: linear-gradient(135deg, #1e1b4b 0%, #1d4ed8 55%, #0f766e 100%);
+      color: #f8fafc; padding: 16px 20px; border-radius: var(--radius); margin-bottom: 12px;
       display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
-      box-shadow: var(--shadow); border: 1px solid #334155;
+      box-shadow: var(--shadow); border: 1px solid rgba(255,255,255,0.16);
     }
     .brand { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
-    .header h1 { font-size: 21px; font-weight: 700; letter-spacing: -0.01em; }
-    .brand small { font-size: 13px; color: #cbd5e1; font-weight: 500; }
+    .header h1 { font-size: 21px; font-weight: 800; letter-spacing: -0.01em; }
 
     .hdr-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; justify-content: flex-end; }
     .hdr-btn {
-      border: 1px solid #475569; background: #334155; color: #f8fafc;
-      padding: 9px 13px; border-radius: 9px; font-size: 14px; font-weight: 600; cursor: pointer;
-      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-      white-space: nowrap; flex: 0 0 auto;
+      border: 1px solid rgba(255,255,255,0.28); background: rgba(15,23,42,0.35); color: #fff;
+      padding: 9px 14px; border-radius: 10px; font-size: 14px; font-weight: 700; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px; white-space: nowrap;
+      transition: transform 0.12s ease, background 0.15s ease;
     }
-    .hdr-btn:hover { background: #475569; }
-    .hdr-btn.admin { order: 1; background: #e2e8f0; color: #0f172a; border-color: #e2e8f0; }
+    .hdr-btn:hover { transform: translateY(-1px); background: rgba(15,23,42,0.55); }
+    .hdr-btn.admin { order: 1; background: #fde047; color: #1e1b4b; border-color: #facc15; }
     body.is-admin .hdr-btn.admin { background: #fef3c7; color: #78350f; border-color: #fcd34d; }
-    .hdr-btn.add { order: 2; background: #0f766e; border-color: #0f766e; color: #fff; }
-    .hdr-btn.edit { order: 3; background: #1d4ed8; border-color: #1d4ed8; color: #fff; }
-    .hdr-btn.del { order: 4; background: #991b1b; border-color: #991b1b; color: #fff; }
-    .hdr-btn.sync { order: 5; }
+    .hdr-btn.add { order: 2; background: #10b981; border-color: #059669; color: #052e16; }
+    .hdr-btn.month { order: 3; background: #a7f3d0; border-color: #34d399; color: #064e3b; }
+    .hdr-btn.holiday { order: 4; background: #fed7aa; border-color: #fb923c; color: #7c2d12; }
+    .hdr-btn.edit { order: 5; background: #38bdf8; border-color: #0284c7; color: #082f49; }
+    .hdr-btn.del { order: 6; background: #fb7185; border-color: #e11d48; color: #4c0519; }
+    .hdr-btn.print-sum { order: 7; background: #f8fafc; border-color: #cbd5e1; color: #0f172a; }
 
     .admin-only { display: none; }
     body.is-admin .admin-only { display: inline-flex; }
 
-    .net-bar {
-      display: none; margin-bottom: 14px; padding: 10px 16px; border-radius: 10px;
-      font-size: 14px; font-weight: 600; background: var(--warn-soft); color: var(--warn);
-      border: 1px solid #fcd34d; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
+    .sync-pill {
+      display: none; align-items: center; gap: 8px; margin-bottom: 12px; padding: 9px 15px;
+      border-radius: 10px; font-size: 13.5px; font-weight: 700;
+      background: #e0f2fe; color: #0369a1; border: 1px solid #7dd3fc;
     }
-    .net-bar.show { display: flex; }
-    .net-bar.online-sync { background: var(--ok-soft); color: var(--ok); border-color: #86efac; }
+    .sync-pill.show { display: flex; }
+    .sync-pill.offline { background: var(--amber-soft); color: #92400e; border-color: #fcd34d; }
+    .dot { width: 9px; height: 9px; border-radius: 99px; background: #0284c7; animation: pulse 1s infinite ease-in-out; }
+    .sync-pill.offline .dot { background: #d97706; animation: none; }
+    @keyframes pulse { 0%,100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.35; transform: scale(0.8); } }
 
     .toolbar {
       background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
-      padding: 12px; display: grid; grid-template-columns: 240px minmax(0, 1fr) 200px 115px;
-      gap: 10px; margin-bottom: 16px; align-items: center; box-shadow: 0 1px 2px rgba(15,23,42,0.04);
+      padding: 12px; display: grid; grid-template-columns: 230px 175px minmax(0, 1fr) 170px 100px;
+      gap: 10px; margin-bottom: 16px; align-items: center; box-shadow: var(--shadow);
     }
-    .tabs { display: flex; background: var(--surface-2); padding: 3px; border-radius: 9px; border: 1px solid var(--line); min-width: 0; }
-    .tab {
-      flex: 1; padding: 8px 8px; border: none; background: transparent; color: var(--muted);
-      border-radius: 7px; font-weight: 600; font-size: 14px; cursor: pointer; min-width: 0;
+    .tabs { display: flex; background: #eef2ff; padding: 3px; border-radius: 10px; border: 1px solid #c7d2fe; min-width: 0; }
+    .tab { flex: 1; padding: 8px; border: none; background: transparent; color: var(--indigo); border-radius: 8px; font-weight: 700; font-size: 14px; cursor: pointer; }
+    .tab.active { background: linear-gradient(135deg, #1e1b4b, #0284c7); color: #fff; }
+
+    .month-select, .sort-select {
+      width: 100%; min-width: 0; padding: 10px 12px; border: 1.5px solid var(--line); border-radius: 10px;
+      background: var(--surface-2); color: var(--ink); font-size: 14px; font-weight: 700;
     }
-    .tab.active { background: var(--navy); color: #fff; }
 
     .search-wrap { position: relative; display: flex; align-items: center; min-width: 0; }
     .search-box {
-      width: 100%; min-width: 0; padding: 10px 38px 10px 13px; border: 1px solid var(--line);
-      border-radius: 9px; font-size: 15px; background: var(--surface-2); color: var(--ink); outline: none;
+      width: 100%; min-width: 0; padding: 10px 38px 10px 13px; border: 1.5px solid var(--line);
+      border-radius: 10px; font-size: 15px; background: var(--surface-2); color: var(--ink); outline: none;
     }
-    .search-box:focus { background: #fff; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(15,118,110,0.12); }
+    .search-box:focus { background: #fff; border-color: var(--blue); box-shadow: 0 0 0 3px rgba(2,132,199,0.14); }
     .clear-btn {
       position: absolute; right: 8px; border: none; background: #e2e8f0; color: var(--ink);
-      width: 24px; height: 24px; border-radius: 99px; font-size: 16px; cursor: pointer;
-      display: none; align-items: center; justify-content: center;
+      width: 24px; height: 24px; border-radius: 99px; font-size: 16px; cursor: pointer; display: none; align-items: center; justify-content: center;
     }
     .clear-btn.show { display: flex; }
 
-    .sort-select {
-      width: 100%; min-width: 0; padding: 10px 12px; border: 1px solid var(--line); border-radius: 9px;
-      background: var(--surface-2); color: var(--ink); font-size: 14px; font-weight: 600;
-    }
     .sum-box {
-      background: var(--surface-2); border: 1px solid var(--line); border-radius: 9px;
-      padding: 6px 12px; text-align: center; min-width: 0;
+      background: linear-gradient(135deg, #f0fdfa, #eff6ff); border: 1.5px solid #99f6e4;
+      border-radius: 10px; padding: 6px 10px; text-align: center; min-width: 0;
     }
-    .sum-box small { display: block; font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); font-weight: 700; }
-    .sum-box strong { font-size: 18px; color: var(--ink); font-weight: 700; }
+    .sum-box small { display: block; font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--teal); font-weight: 800; }
+    .sum-box strong { font-size: 18px; color: var(--indigo); font-weight: 800; }
 
     .grid-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 12px; width: 100%; }
     .card {
-      background: var(--surface); border: 1px solid var(--line); border-top: 3px solid #334155;
-      border-radius: var(--radius); padding: 15px; box-shadow: 0 1px 2px rgba(15,23,42,0.04);
+      background: var(--surface); border: 1px solid var(--line); border-top: 4px solid var(--blue);
+      border-radius: var(--radius); padding: 15px; box-shadow: var(--shadow);
       display: flex; flex-direction: column; justify-content: space-between; gap: 12px; min-width: 0; width: 100%;
     }
-    .card.ga-card { border-top-color: var(--accent); }
+    .card.ga-card { border-top-color: var(--teal); }
     .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 4px; cursor: pointer; min-width: 0; }
-    .name { font-size: 17px; font-weight: 700; color: var(--ink); min-width: 0; overflow-wrap: anywhere; }
-    .badge { font-size: 11.5px; font-weight: 600; padding: 3px 8px; border-radius: 99px; background: #e2e8f0; color: #1e293b; white-space: nowrap; flex-shrink: 0; }
-    .badge.ga { background: var(--accent-soft); color: var(--accent); }
-    .meta { font-size: 13.5px; color: var(--muted); font-weight: 500; cursor: pointer; min-width: 0; overflow-wrap: anywhere; }
+    .name { font-size: 17px; font-weight: 800; color: var(--ink); min-width: 0; overflow-wrap: anywhere; }
+    .badge { font-size: 11.5px; font-weight: 700; padding: 3px 9px; border-radius: 99px; background: #e0f2fe; color: #0369a1; white-space: nowrap; flex-shrink: 0; }
+    .badge.ga { background: var(--teal-soft); color: #0f766e; }
+    .meta { font-size: 13.5px; color: var(--muted); font-weight: 600; cursor: pointer; min-width: 0; overflow-wrap: anywhere; }
 
     .stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; text-align: center; cursor: pointer; width: 100%; }
-    .stat { background: var(--surface-2); border: 1px solid #e2e8f0; border-radius: 8px; padding: 7px 3px; min-width: 0; }
-    .stat small { display: block; font-size: 10.5px; color: var(--muted); font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .stat strong { display: block; font-size: 14.5px; color: var(--ink); font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .stat.pay { background: var(--ok-soft); border-color: #bbf7d0; }
+    .stat { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 9px; padding: 7px 3px; min-width: 0; }
+    .stat small { display: block; font-size: 10.5px; color: var(--muted); font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .stat strong { display: block; font-size: 14.5px; color: var(--ink); font-weight: 800; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .stat.pay { background: var(--ok-soft); border-color: #86efac; }
     .stat.pay strong { color: var(--ok); }
 
     .prev-row {
       display: none; gap: 6px; align-items: center; width: 100%; min-width: 0;
-      background: var(--surface-2); border: 1px solid var(--line); border-radius: 9px; padding: 7px 9px;
+      background: #fffbeb; border: 1px solid #fde68a; border-radius: 9px; padding: 7px 9px;
     }
     body.is-admin .prev-row { display: flex; }
-    .prev-row label { font-size: 12.5px; font-weight: 700; color: var(--muted); white-space: nowrap; flex-shrink: 0; }
-    .prev-input {
-      flex: 1; padding: 6px 8px; border: 1px solid var(--line); border-radius: 7px;
-      font-size: 14px; font-weight: 600; background: #fff; color: var(--ink); min-width: 0;
-    }
-    .prev-btn {
-      padding: 6px 11px; border: none; border-radius: 7px; background: var(--navy);
-      color: #fff; font-size: 12.5px; font-weight: 600; cursor: pointer; flex-shrink: 0;
-    }
+    .prev-row label { font-size: 12.5px; font-weight: 800; color: #92400e; white-space: nowrap; flex-shrink: 0; }
+    .prev-input { flex: 1; padding: 6px 8px; border: 1px solid #fcd34d; border-radius: 7px; font-size: 14px; font-weight: 700; background: #fff; color: var(--ink); min-width: 0; }
+    .prev-btn { padding: 6px 11px; border: none; border-radius: 7px; background: #d97706; color: #fff; font-size: 12.5px; font-weight: 700; cursor: pointer; flex-shrink: 0; }
 
     .modal-bg { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.58); backdrop-filter: blur(2px); display: none; align-items: center; justify-content: center; z-index: 60; padding: 18px; }
     .modal-bg.open { display: flex; }
@@ -142,29 +141,55 @@
       background: var(--surface); width: 100%; max-width: 920px; border-radius: 16px;
       padding: 22px; max-height: 92vh; overflow-y: auto; box-shadow: 0 24px 60px rgba(15,23,42,0.28); border: 1px solid var(--line);
     }
-    .modal.narrow { max-width: 540px; }
+    .modal.narrow { max-width: 560px; }
     .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; gap: 10px; padding-bottom: 12px; border-bottom: 1px solid #e2e8f0; }
-    .modal-title { font-size: 20px; font-weight: 700; color: var(--ink); }
+    .modal-title { font-size: 20px; font-weight: 800; color: var(--indigo); }
     .close-btn { border: none; background: #f1f5f9; color: var(--ink); width: 36px; height: 36px; border-radius: 99px; font-size: 22px; cursor: pointer; flex: 0 0 auto; }
 
     .days-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(66px, 1fr)); gap: 7px; margin: 10px 0 14px; }
     .day-btn { padding: 9px 4px; border: 1px solid var(--line); border-radius: 9px; background: #fff; color: var(--ink); font-size: 13px; text-align: center; cursor: pointer; }
     .day-btn.filled { background: var(--ok-soft); border-color: #86efac; }
-    .day-btn.selected { border: 2px solid var(--accent); background: var(--accent-soft); font-weight: 700; }
+    .day-btn.selected { border: 2px solid var(--blue); background: #e0f2fe; font-weight: 800; }
 
     .codes { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin: 10px 0; }
-    .code-btn { padding: 11px 6px; border: 1px solid var(--line); border-radius: 9px; background: var(--surface-2); color: var(--ink); font-weight: 700; font-size: 14px; cursor: pointer; }
-    .code-btn:hover { border-color: var(--accent); background: var(--accent-soft); }
+    .code-btn { padding: 11px 6px; border: 1px solid #bae6fd; border-radius: 9px; background: #f0f9ff; color: #0369a1; font-weight: 800; font-size: 14px; cursor: pointer; }
+    .code-btn:hover { background: #e0f2fe; }
     .code-btn.clear { background: var(--danger-soft); color: var(--danger); border-color: #fca5a5; display: none; }
     body.is-admin .code-btn.clear { display: block; }
 
-    .input-row { display: flex; gap: 8px; margin-top: 10px; }
-    .form-label { display: block; font-size: 13.5px; font-weight: 700; color: var(--muted); margin-bottom: 5px; }
-    .form-field { width: 100%; padding: 11px 13px; border: 1px solid var(--line); border-radius: 9px; font-size: 15px; color: var(--ink); margin-bottom: 12px; background: var(--surface-2); }
-    .save-btn { padding: 11px 20px; background: var(--navy); color: #fff; border: none; border-radius: 9px; font-weight: 700; font-size: 15px; cursor: pointer; }
-    .msg { font-size: 14px; margin-top: 10px; text-align: center; font-weight: 600; min-height: 20px; }
+    .search-results { max-height: 210px; overflow-y: auto; border: 1.5px solid var(--line); border-radius: 10px; margin-bottom: 12px; background: var(--surface-2); }
+    .pick-item { padding: 10px 12px; border-bottom: 1px solid #e2e8f0; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .pick-item:last-child { border-bottom: none; }
+    .pick-item:hover { background: #e0f2fe; }
+    .pick-item.active { background: #dbeafe; border-left: 4px solid var(--blue); font-weight: 700; }
+    .pick-item.del-active { background: #fee2e2; border-left: 4px solid var(--danger); font-weight: 700; }
 
-    @media (max-width: 960px) { .toolbar { grid-template-columns: 1fr 1fr; } .modal { max-width: 720px; } }
+    .holiday-list { border: 1px solid var(--line); border-radius: 10px; overflow: hidden; margin-bottom: 12px; }
+    .holiday-row { display: flex; justify-content: space-between; align-items: center; padding: 9px 12px; border-bottom: 1px solid #e2e8f0; background: #fff; font-size: 14px; }
+    .holiday-row:last-child { border-bottom: none; }
+    .h-del { border: none; background: var(--danger-soft); color: var(--danger); padding: 4px 10px; border-radius: 7px; font-weight: 700; cursor: pointer; }
+
+    .input-row { display: flex; gap: 8px; margin-top: 10px; align-items: center; }
+    .split-range-box {
+      flex: 1; display: flex; align-items: center;
+      background: var(--surface-2); border: 1.5px solid var(--line); border-radius: 9px; overflow: hidden;
+    }
+    .split-range-box input {
+      flex: 1; min-width: 0; border: none; background: transparent; padding: 11px 10px;
+      font-size: 15px; color: var(--ink); outline: none; text-align: center;
+    }
+    .split-to {
+      padding: 0 10px; font-size: 13px; font-weight: 800; color: var(--indigo);
+      background: #e2e8f0; height: 100%; display: flex; align-items: center; user-select: none;
+    }
+    .form-label { display: block; font-size: 13.5px; font-weight: 700; color: var(--muted); margin-bottom: 5px; }
+    .form-field { width: 100%; padding: 11px 13px; border: 1.5px solid var(--line); border-radius: 9px; font-size: 15px; color: var(--ink); margin-bottom: 12px; background: var(--surface-2); }
+    .save-btn { padding: 11px 20px; background: linear-gradient(135deg, #1e1b4b, #0284c7); color: #fff; border: none; border-radius: 9px; font-weight: 800; font-size: 15px; cursor: pointer; white-space: nowrap; }
+    .msg { font-size: 14px; margin-top: 10px; text-align: center; font-weight: 700; min-height: 20px; }
+
+    #printSummarySheet { display: none; }
+
+    @media (max-width: 1080px) { .toolbar { grid-template-columns: 1fr 1fr; } }
     @media (max-width: 620px) {
       body { padding: 10px; }
       .header { padding: 14px; }
@@ -176,6 +201,100 @@
       .modal-bg { align-items: flex-end; padding: 0; }
       .modal, .modal.narrow { width: 100%; max-width: 100%; border-radius: 20px 20px 0 0; max-height: 94vh; padding: 16px; }
     }
+
+    @media print {
+      @page {
+        size: landscape;
+        margin: 4mm 3.5mm 9mm 3.5mm;
+        @bottom-right {
+          content: "Page " counter(page) " of " counter(pages);
+          font-family: Arial, sans-serif;
+          font-size: 9px;
+          font-weight: 700;
+          color: #111;
+        }
+      }
+      html, body {
+        width: 100% !important;
+        height: auto !important;
+        overflow: visible !important;
+        background: #fff !important;
+        padding: 0 !important;
+        margin: 0 !important;
+      }
+      .app, .modal-bg, .sync-pill { display: none !important; }
+      #printSummarySheet {
+        display: block !important;
+        width: 100% !important;
+        color: #000;
+        font-family: Arial, sans-serif;
+      }
+      .sum-table {
+        width: 100% !important;
+        border-collapse: collapse;
+        font-size: 9px;
+        line-height: 1.2;
+        table-layout: auto;
+      }
+      .sum-table thead { display: table-header-group; }
+      .sum-table th, .sum-table td {
+        border: 0.7px solid #000;
+        padding: 2px 5px;
+        vertical-align: top;
+      }
+      .sum-table th.ps-banner-cell {
+        border: none !important;
+        background: #fff !important;
+        padding: 0 0 3px 0 !important;
+        text-align: left !important;
+        white-space: normal !important;
+        font-weight: 400 !important;
+      }
+      .ps-title { border-bottom: 1.2px solid #000; padding-bottom: 2px; margin-bottom: 3px; }
+      .ps-title h2 { font-size: 13.5px; margin: 0; font-weight: 800; }
+      .ps-holidays {
+        font-size: 9px;
+        line-height: 1.18;
+        margin-bottom: 3px;
+        padding: 1.5px 5px;
+        border: 0.8px solid #000;
+        background: #f8fafc;
+        font-weight: 700;
+      }
+      .sum-table th {
+        background: #dbeafe !important;
+        color: #0f172a !important;
+        font-weight: 800;
+        font-size: 9px;
+        white-space: nowrap;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .sum-table td.pay-col {
+        background: #eff6ff !important;
+        font-weight: 800;
+        text-align: center;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      .sum-table th:nth-child(1), .sum-table td:nth-child(1) { text-align: right; white-space: nowrap; }
+      .sum-table th:nth-child(2), .sum-table td:nth-child(2) { text-align: right; white-space: nowrap; }
+      .sum-table th:nth-child(3), .sum-table td:nth-child(3) { white-space: nowrap; }
+      .sum-table th:nth-child(4), .sum-table td:nth-child(4) { white-space: nowrap; }
+      .sum-table th:nth-child(5), .sum-table td:nth-child(5) { white-space: nowrap; }
+      .sum-table th:nth-child(6), .sum-table td:nth-child(6) { white-space: nowrap; }
+      .sum-table th:nth-child(7), .sum-table td:nth-child(7) { white-space: nowrap; }
+      .sum-table th:nth-child(8), .sum-table td:nth-child(8) { text-align: left; white-space: nowrap; }
+      .sum-table th:nth-child(9), .sum-table td:nth-child(9) { text-align: center; font-weight: 700; white-space: nowrap; }
+      .sum-table th:nth-child(10), .sum-table td:nth-child(10) { text-align: right; white-space: nowrap; }
+      .sum-table th:nth-child(11), .sum-table td:nth-child(11) { text-align: center; white-space: nowrap; }
+      .sum-table th:nth-child(12), .sum-table td:nth-child(12) { text-align: right; white-space: nowrap; }
+
+      .sum-table tr { break-inside: avoid; page-break-inside: avoid; }
+      .ot-stack { display: flex; flex-direction: column; gap: 1px; }
+      .ot-item { white-space: nowrap; line-height: 1.24; font-weight: 600; }
+    }
   </style>
 </head>
 <body>
@@ -183,20 +302,21 @@
     <div class="header">
       <div class="brand">
         <h1>Overtime 2027</h1>
-        <small>Combined Tech &amp; GA Roster</small>
       </div>
       <div class="hdr-actions">
         <button type="button" class="hdr-btn admin" id="adminBtn" onclick="toggleAdmin()">Admin Login</button>
         <button type="button" class="hdr-btn add admin-only" onclick="openAddModal()">+ Add Staff</button>
+        <button type="button" class="hdr-btn month admin-only" onclick="openAddMonthModal()">+ Add Month</button>
+        <button type="button" class="hdr-btn holiday admin-only" onclick="openHolidayModal()">Holidays / Eid</button>
         <button type="button" class="hdr-btn edit admin-only" onclick="openEditWindow()">Edit Staff</button>
         <button type="button" class="hdr-btn del admin-only" onclick="openDeleteWindow()">Delete Staff</button>
-        <button type="button" class="hdr-btn sync" onclick="loadData(true)">Sync</button>
+        <button type="button" class="hdr-btn print-sum" onclick="printSummary()">Summary Print</button>
       </div>
     </div>
 
-    <div class="net-bar" id="netBar">
-      <span id="netText">Offline mode — changes queued locally.</span>
-      <button type="button" class="hdr-btn" style="background:#0f172a; color:#fff; padding:6px 12px;" onclick="flushQueue()">Sync Now</button>
+    <div class="sync-pill" id="syncPill">
+      <span class="dot"></span>
+      <span id="syncText">Syncing with Google Sheets...</span>
     </div>
 
     <div class="toolbar">
@@ -205,6 +325,7 @@
         <button type="button" class="tab" id="tab-Tech" onclick="switchTab('Tech')">Tech</button>
         <button type="button" class="tab" id="tab-GA" onclick="switchTab('GA')">GA</button>
       </div>
+      <select id="monthSelect" class="month-select" onchange="onMonthChange()"></select>
       <div class="search-wrap">
         <input type="text" id="search" class="search-box" placeholder="Search P.No., Name, Duty, Designation..." oninput="onSearchInput()" />
         <button type="button" id="clearSearchBtn" class="clear-btn" onclick="clearSearch()">×</button>
@@ -242,17 +363,51 @@
         <button type="button" class="code-btn" onclick="saveCode('m', false)">M = 6</button>
         <button type="button" class="code-btn" onclick="saveCode('e', false)">E = 6</button>
         <button type="button" class="code-btn" onclick="saveCode('n', false)">N = 12</button>
-        <button type="button" class="code-btn" onclick="saveCode('me', false)">ME = 12</button>
-        <button type="button" class="code-btn" onclick="saveCode('en', false)">EN = 18</button>
-        <button type="button" class="code-btn" onclick="saveCode('mn', false)">MN = 18</button>
-        <button type="button" class="code-btn" onclick="saveCode('men', false)">MEN = 24</button>
+        <button type="button" class="code-btn" onclick="saveCode('me', false)">M+E = 12</button>
+        <button type="button" class="code-btn" onclick="saveCode('en', false)">E+N = 18</button>
+        <button type="button" class="code-btn" onclick="saveCode('mn', false)">M+N = 18</button>
+        <button type="button" class="code-btn" onclick="saveCode('men', false)">M+E+N = 24</button>
         <button type="button" class="code-btn clear" onclick="saveCode('', true)">Clear Day</button>
       </div>
       <div class="input-row">
-        <input type="text" id="customInput" class="form-field" style="margin:0; flex:1;" placeholder="Code or hours (m, e, n, me, men, 8)" />
+        <div class="split-range-box">
+          <input type="text" id="rangeStart" placeholder="Start (1200) or code" onkeydown="if(event.key==='Enter')saveCustom()" />
+          <span class="split-to">to</span>
+          <input type="text" id="rangeEnd" placeholder="End (1900)" onkeydown="if(event.key==='Enter')saveCustom()" />
+        </div>
         <button type="button" class="save-btn" onclick="saveCustom()">Save</button>
       </div>
       <div class="msg" id="saveMsg"></div>
+    </div>
+  </div>
+
+  <!-- Public Holiday / Eid Modal (Admin Only) -->
+  <div class="modal-bg" id="holidayModal">
+    <div class="modal narrow" style="max-width:480px;">
+      <div class="modal-head">
+        <div class="modal-title">Public Holidays / Eid (<span id="hMonthLabel"></span>)</div>
+        <button type="button" class="close-btn" onclick="closeHolidayModal()">×</button>
+      </div>
+      <div class="input-row" style="margin-top:0; margin-bottom:12px;">
+        <input type="text" id="hDateInput" class="form-field" style="margin:0; width:120px;" placeholder="Date (e.g. 1 or D1)" />
+        <input type="text" id="hNameInput" class="form-field" style="margin:0; flex:1;" placeholder="e.g. Eid-ul-Fitr / Holiday" />
+        <button type="button" class="save-btn" style="background:#d97706;" onclick="addHoliday()">Add</button>
+      </div>
+      <div id="holidayList" class="holiday-list"></div>
+    </div>
+  </div>
+
+  <!-- Add Month Modal -->
+  <div class="modal-bg" id="monthModal">
+    <div class="modal narrow" style="max-width:440px;">
+      <div class="modal-head">
+        <div class="modal-title">Add Month</div>
+        <button type="button" class="close-btn" onclick="closeAddMonthModal()">×</button>
+      </div>
+      <label class="form-label">Month Label (e.g. February 2027)</label>
+      <input type="text" id="newMonthInput" class="form-field" placeholder="e.g. February 2027" />
+      <button type="button" class="save-btn" style="width:100%; background:#059669;" onclick="submitAddMonth()">Add Month</button>
+      <div class="msg" id="monthMsg"></div>
     </div>
   </div>
 
@@ -289,17 +444,12 @@
       <input type="text" id="newDuty" class="form-field" />
       <label class="form-label">Shift</label>
       <select id="newShift" class="form-field" onchange="toggleManualShift('new')">
-        <option value="General">General</option>
-        <option value="Evening">Evening</option>
-        <option value="E/N">E/N</option>
-        <option value="1st">1st</option>
-        <option value="2nd">2nd</option>
-        <option value="3rd">3rd</option>
-        <option value="4th">4th</option>
+        <option value="General">General</option><option value="Evening">Evening</option><option value="E/N">E/N</option>
+        <option value="1st">1st</option><option value="2nd">2nd</option><option value="3rd">3rd</option><option value="4th">4th</option>
         <option value="Manual">Manual</option>
       </select>
-      <input type="text" id="newShiftManual" class="form-field" style="display:none;" placeholder="Enter custom shift (e.g. Night, Morning/Evening)" />
-      <button type="button" class="save-btn" style="width:100%; background:#0f766e;" onclick="submitAddStaff()">Save Staff</button>
+      <input type="text" id="newShiftManual" class="form-field" style="display:none;" placeholder="Enter custom shift" />
+      <button type="button" class="save-btn" style="width:100%; background:#059669;" onclick="submitAddStaff()">Save Staff</button>
       <div class="msg" id="addMsg"></div>
     </div>
   </div>
@@ -308,32 +458,30 @@
   <div class="modal-bg" id="editModal">
     <div class="modal narrow">
       <div class="modal-head">
-        <div class="modal-title">Edit Staff (<span id="editSheetLabel">Tech</span>)</div>
+        <div class="modal-title">Edit Staff (<span id="editSheetLabel">-</span>)</div>
         <button type="button" class="close-btn" onclick="closeEditModal()">×</button>
       </div>
-      <label class="form-label">Select Staff</label>
-      <select id="editStaffSelect" class="form-field" onchange="fillEditForm()"></select>
-      <label class="form-label">P.No.</label>
-      <input type="text" id="editPno" class="form-field" />
-      <label class="form-label">Full Name</label>
-      <input type="text" id="editName" class="form-field" />
-      <label class="form-label">Designation</label>
-      <input type="text" id="editDesig" class="form-field" />
-      <label class="form-label">Duty Place</label>
-      <input type="text" id="editDuty" class="form-field" />
-      <label class="form-label">Shift</label>
-      <select id="editShift" class="form-field" onchange="toggleManualShift('edit')">
-        <option value="General">General</option>
-        <option value="Evening">Evening</option>
-        <option value="E/N">E/N</option>
-        <option value="1st">1st</option>
-        <option value="2nd">2nd</option>
-        <option value="3rd">3rd</option>
-        <option value="4th">4th</option>
-        <option value="Manual">Manual</option>
-      </select>
-      <input type="text" id="editShiftManual" class="form-field" style="display:none;" placeholder="Enter custom shift" />
-      <button type="button" class="save-btn" style="width:100%; background:#1d4ed8;" onclick="submitEditStaff()">Update Staff</button>
+      <label class="form-label">Search Staff to Edit</label>
+      <input type="text" id="editSearch" class="form-field" placeholder="Type name, P.No., or duty..." oninput="renderEditSearchResults()" />
+      <div id="editResults" class="search-results"></div>
+      <div id="editFormFields" style="display:none;">
+        <label class="form-label">P.No.</label>
+        <input type="text" id="editPno" class="form-field" />
+        <label class="form-label">Full Name</label>
+        <input type="text" id="editName" class="form-field" />
+        <label class="form-label">Designation</label>
+        <input type="text" id="editDesig" class="form-field" />
+        <label class="form-label">Duty Place</label>
+        <input type="text" id="editDuty" class="form-field" />
+        <label class="form-label">Shift</label>
+        <select id="editShift" class="form-field" onchange="toggleManualShift('edit')">
+          <option value="General">General</option><option value="Evening">Evening</option><option value="E/N">E/N</option>
+          <option value="1st">1st</option><option value="2nd">2nd</option><option value="3rd">3rd</option><option value="4th">4th</option>
+          <option value="Manual">Manual</option>
+        </select>
+        <input type="text" id="editShiftManual" class="form-field" style="display:none;" placeholder="Enter custom shift" />
+        <button type="button" class="save-btn" style="width:100%; background:#0284c7;" onclick="submitEditStaff()">Update Staff</button>
+      </div>
       <div class="msg" id="editMsg"></div>
     </div>
   </div>
@@ -342,48 +490,377 @@
   <div class="modal-bg" id="deleteModal">
     <div class="modal narrow">
       <div class="modal-head">
-        <div class="modal-title">Delete Staff (<span id="delSheetLabel">Tech</span>)</div>
+        <div class="modal-title">Delete Staff (<span id="delSheetLabel">-</span>)</div>
         <button type="button" class="close-btn" onclick="closeDeleteModal()">×</button>
       </div>
-      <label class="form-label">Select Staff</label>
-      <select id="deleteStaffSelect" class="form-field"></select>
-      <button type="button" class="save-btn" style="width:100%; background:#991b1b;" onclick="submitDeleteStaff()">Confirm Delete</button>
+      <label class="form-label">Search Staff to Delete</label>
+      <input type="text" id="delSearch" class="form-field" placeholder="Type name, P.No., or duty..." oninput="renderDelSearchResults()" />
+      <div id="delResults" class="search-results"></div>
+      <button type="button" class="save-btn" style="width:100%; background:#b91c1c;" onclick="submitDeleteStaff()">Confirm Delete</button>
       <div class="msg" id="delMsg"></div>
     </div>
   </div>
+
+  <!-- Summary Print Area -->
+  <div id="printSummarySheet"></div>
 
   <script>
     const API_URL = 'https://script.google.com/macros/s/AKfycbyfLT7LhdPg_Yw_f3yHqq8SuOIW9StyNNoZOYy6skatAXmxCWZFIC5qWtUJvI-Nltrb/exec';
     const ADMIN_PIN = '1234';
     const TAB_TECH = 'Tech';
     const TAB_GA = 'GA';
-    const CACHE_KEY = 'ot2027_clean_cache_v3';
-    const QUEUE_KEY = 'ot2027_clean_queue_v3';
+    const CACHE_KEY = 'ot2027_clean_cache_v36';
+    const QUEUE_KEY = 'ot2027_clean_queue_v36';
+    const MONTHS_KEY = 'ot2027_months_v5';
+    const HOLIDAYS_KEY = 'ot2027_holidays_v4';
 
     let allData = { [TAB_TECH]: [], [TAB_GA]: [] };
+    let months = ['January 2027'];
+    let currentMonth = 'January 2027';
+    let holidaysByMonth = {};
     let currentTab = 'ALL';
     let isAdmin = false;
     let selectedStaff = null;
     let selectedDay = new Date().getDate();
+    let editTarget = null;
+    let delTarget = null;
+    let activeSyncCount = 0;
 
-    function toggleManualShift(prefix, customVal = '') {
-      const sel = document.getElementById(prefix + 'Shift');
-      const inp = document.getElementById(prefix + 'ShiftManual');
-      if (sel.value === 'Manual') {
-        inp.style.display = 'block';
-        if (customVal) inp.value = customVal;
-      } else {
-        inp.style.display = 'none';
-        inp.value = '';
-      }
+    function loadHolidays() {
+      try {
+        const raw = JSON.parse(localStorage.getItem(HOLIDAYS_KEY) || '{}');
+        if (raw && typeof raw === 'object') holidaysByMonth = raw;
+      } catch {}
+    }
+    function saveHolidays() { localStorage.setItem(HOLIDAYS_KEY, JSON.stringify(holidaysByMonth)); }
+
+    function getMonthNumberAndYear(monthLabel) {
+      const label = String(monthLabel || '').toLowerCase();
+      const monthMap = {
+        january: 1, jan: 1, february: 2, feb: 2, march: 3, mar: 3, april: 4, apr: 4,
+        may: 5, june: 6, jun: 6, july: 7, jul: 7, august: 8, aug: 8,
+        september: 9, sep: 9, sept: 9, october: 10, oct: 10, november: 11, nov: 11, december: 12, dec: 12
+      };
+      let mNum = 1;
+      for (const [k, v] of Object.entries(monthMap)) { if (label.includes(k)) { mNum = v; break; } }
+      const yearMatch = label.match(/\b(20\d{2})\b/);
+      const yYear = yearMatch ? yearMatch[1] : '2027';
+      const yShort = yYear.slice(-2);
+      return { mNum, yYear, yShort };
     }
 
+    function formatDayDate(dayVal, monthLabel) {
+      const match = String(dayVal || '').trim().match(/\d+/);
+      if (!match) return String(dayVal || '').trim();
+      const dayNum = parseInt(match[0], 10);
+      const { mNum, yYear } = getMonthNumberAndYear(monthLabel);
+      return `${dayNum}.${mNum}.${yYear}`;
+    }
+
+    function openHolidayModal() {
+      if (!requireAdmin()) return;
+      document.getElementById('hMonthLabel').textContent = currentMonth;
+      document.getElementById('hDateInput').value = '';
+      document.getElementById('hNameInput').value = '';
+      renderHolidayList();
+      document.getElementById('holidayModal').classList.add('open');
+    }
+    function closeHolidayModal() { document.getElementById('holidayModal').classList.remove('open'); }
+
+    function addHoliday() {
+      if (!requireAdmin()) return;
+      const date = document.getElementById('hDateInput').value.trim();
+      const title = document.getElementById('hNameInput').value.trim();
+      if (!date || !title) return;
+      if (!Array.isArray(holidaysByMonth[currentMonth])) holidaysByMonth[currentMonth] = [];
+      holidaysByMonth[currentMonth].push({ date, title });
+      saveHolidays();
+      document.getElementById('hDateInput').value = '';
+      document.getElementById('hNameInput').value = '';
+      renderHolidayList();
+    }
+    function removeHoliday(idx) {
+      if (!requireAdmin()) return;
+      (holidaysByMonth[currentMonth] || []).splice(idx, 1);
+      saveHolidays();
+      renderHolidayList();
+    }
+    function renderHolidayList() {
+      const list = holidaysByMonth[currentMonth] || [];
+      const box = document.getElementById('holidayList');
+      if (!list.length) { box.innerHTML = '<div class="holiday-row">No holidays added for this month.</div>'; return; }
+      box.innerHTML = list.map((h, i) => `
+        <div class="holiday-row">
+          <span><strong>${formatDayDate(h.date, currentMonth)}:</strong> ${h.title}</span>
+          <button type="button" class="h-del" onclick="removeHoliday(${i})">Remove</button>
+        </div>`).join('');
+    }
+
+    function parseTimeToMinutes(token) {
+      const s = String(token || '').trim().replace(/\D/g, '');
+      if (s.length === 3 || s.length === 4) {
+        const padded = s.padStart(4, '0');
+        const h = parseInt(padded.slice(0, 2), 10);
+        const m = parseInt(padded.slice(2, 4), 10);
+        if (h >= 0 && h <= 24 && m >= 0 && m < 60) return h * 60 + m;
+      }
+      if (s.length === 1 || s.length === 2) {
+        const h = parseInt(s, 10);
+        if (h >= 0 && h <= 24) return h * 60;
+      }
+      return null;
+    }
+
+    function parseRangeHours(raw) {
+      const m = String(raw || '').trim().match(/(\d{1,4})\s*(?:to|-|–|—)\s*(\d{1,4})/i);
+      if (!m) return null;
+      const startMin = parseTimeToMinutes(m[1]);
+      const endMin = parseTimeToMinutes(m[2]);
+      if (startMin === null || endMin === null) return null;
+      let diff = endMin - startMin;
+      if (diff <= 0) diff += 24 * 60;
+      return Math.round((diff / 60) * 100) / 100;
+    }
+
+    function splitMultiEntries(raw) {
+      const s = String(raw || '').trim();
+      if (!s) return [];
+      const rangeMatches = [...s.matchAll(/\d{1,4}\s*(?:to|-|–|—)\s*\d{1,4}/gi)];
+      if (rangeMatches.length > 1) return rangeMatches.map(m => m[0].trim());
+      if (rangeMatches.length === 1 && s.replace(rangeMatches[0][0], '').trim() === '') return [rangeMatches[0][0].trim()];
+      return s.split(/[,;/|\n]+/).map(x => x.trim()).filter(Boolean);
+    }
+
+    function computeEntryHours(val) {
+      if (val === '' || val === null || val === undefined) return 0;
+      const slots = codeToSlots(val);
+      let sum = 0;
+      for (const sl of slots) {
+        if (typeof sl.hrs === 'number' && !isNaN(sl.hrs)) sum += sl.hrs;
+      }
+      return Math.round(sum * 100) / 100;
+    }
+
+    function computeMonthHoursFromDays(days) {
+      if (!Array.isArray(days)) return 0;
+      let total = 0;
+      for (let d = 0; d < 31; d++) {
+        const v = days[d];
+        if (v !== '' && v !== null && v !== undefined && String(v).trim() !== '0') {
+          total += computeEntryHours(v);
+        }
+      }
+      return Math.round(total * 100) / 100;
+    }
+
+    function formatPlusCode(val) {
+      if (val === '' || val === null || val === undefined) return '';
+      const raw = String(val).trim();
+      const parts = splitMultiEntries(raw);
+      if (parts.length > 1) {
+        const sum = computeEntryHours(raw);
+        if (sum > 0) return String(sum);
+      }
+      const k = raw.toUpperCase().replace(/\s+/g, '');
+      const map = {
+        'M': 'M', 'E': 'E', 'N': 'N',
+        'ME': 'M+E', 'M+E': 'M+E', 'EM': 'M+E', 'E+M': 'M+E',
+        'EN': 'E+N', 'E+N': 'E+N', 'NE': 'E+N', 'N+E': 'E+N',
+        'MN': 'M+N', 'M+N': 'M+N', 'NM': 'M+N', 'N+M': 'M+N',
+        'MEN': 'M+E+N', 'M+E+N': 'M+E+N', 'MNE': 'M+E+N', 'EMN': 'M+E+N', 'ENM': 'M+E+N', 'NME': 'M+E+N', 'NEM': 'M+E+N',
+        '6': 'M', '12': 'M+E', '18': 'M+E+N', '24': 'M+E+N'
+      };
+      if (Object.prototype.hasOwnProperty.call(map, k)) return map[k];
+      const rangeHrs = parseRangeHours(raw);
+      return rangeHrs !== null ? String(rangeHrs) : raw;
+    }
+
+    function codeToSlots(val) {
+      const raw = String(val || '').trim();
+      const parts = splitMultiEntries(raw);
+      if (parts.length > 1) {
+        const out = [];
+        parts.forEach(p => out.push(...codeToSlots(p)));
+        return out;
+      }
+      const k = raw.toUpperCase().replace(/\s+/g, '');
+      const slotMap = {
+        'M':   [{ label: '0800 To 1400', hrs: 6 }],
+        'E':   [{ label: '1400 to 2000', hrs: 6 }],
+        'N':   [{ label: '2000 to 0800', hrs: 12 }],
+        'ME':  [{ label: '0800 To 1400', hrs: 6 }, { label: '1400 to 2000', hrs: 6 }],
+        'M+E': [{ label: '0800 To 1400', hrs: 6 }, { label: '1400 to 2000', hrs: 6 }],
+        'EN':  [{ label: '1400 to 2000', hrs: 6 }, { label: '2000 to 0800', hrs: 12 }],
+        'E+N': [{ label: '1400 to 2000', hrs: 6 }, { label: '2000 to 0800', hrs: 12 }],
+        'MN':  [{ label: '0800 To 1400', hrs: 6 }, { label: '2000 to 0800', hrs: 12 }],
+        'M+N': [{ label: '0800 To 1400', hrs: 6 }, { label: '2000 to 0800', hrs: 12 }],
+        'MEN': [{ label: '0800 To 1400', hrs: 6 }, { label: '1400 to 2000', hrs: 6 }, { label: '2000 to 0800', hrs: 12 }],
+        'M+E+N': [{ label: '0800 To 1400', hrs: 6 }, { label: '1400 to 2000', hrs: 6 }, { label: '2000 to 0800', hrs: 12 }],
+        '6':   [{ label: '0800 To 1400', hrs: 6 }],
+        '12':  [{ label: '0800 To 1400', hrs: 6 }, { label: '1400 to 2000', hrs: 6 }],
+        '18':  [{ label: '1400 to 2000', hrs: 6 }, { label: '2000 to 0800', hrs: 12 }],
+        '24':  [{ label: '0800 To 1400', hrs: 6 }, { label: '1400 to 2000', hrs: 6 }, { label: '2000 to 0800', hrs: 12 }]
+      };
+      if (slotMap[k]) return slotMap[k];
+      const rangeHrs = parseRangeHours(raw);
+      if (rangeHrs !== null) {
+        const cleanLabel = raw.replace(/\s*(?:to|-|–|—)\s*/i, ' to ');
+        return [{ label: cleanLabel, hrs: rangeHrs }];
+      }
+      const num = parseFloat(k);
+      return [{ label: raw, hrs: isNaN(num) ? '' : num }];
+    }
+
+    function getSheetPrintColumns(staff, monthLabel) {
+      const days = staff && staff.days;
+      const { mNum, yYear } = getMonthNumberAndYear(monthLabel);
+      const dates = [];
+      const duties = [];
+      const hours = [];
+      let computedMonthHrs = 0;
+
+      if (Array.isArray(days)) {
+        for (let d = 1; d <= 31; d++) {
+          const v = days[d - 1];
+          if (v !== '' && v !== null && v !== undefined && String(v).trim() !== '0') {
+            const slots = codeToSlots(v);
+            slots.forEach(sl => {
+              dates.push(`<span class="ot-item">${d}.${mNum}.${yYear}</span>`);
+              duties.push(`<span class="ot-item">${sl.label}</span>`);
+              hours.push(`<span class="ot-item">${sl.hrs}</span>`);
+              if (typeof sl.hrs === 'number' && !isNaN(sl.hrs)) computedMonthHrs += sl.hrs;
+            });
+          }
+        }
+      }
+      if (dates.length) {
+        return {
+          datesHtml: `<div class="ot-stack">${dates.join('')}</div>`,
+          dutiesHtml: `<div class="ot-stack">${duties.join('')}</div>`,
+          hoursHtml: `<div class="ot-stack">${hours.join('')}</div>`,
+          computedMonthHrs
+        };
+      }
+      const hrs = Number(staff && staff.thisMonth) || 0;
+      return {
+        datesHtml: '-',
+        dutiesHtml: '-',
+        hoursHtml: hrs > 0 ? String(hrs) : '-',
+        computedMonthHrs: hrs
+      };
+    }
+
+    function printSummary() {
+      const q = document.getElementById('search').value.trim().toLowerCase();
+      const items = sortItems(getMergedPool().filter(s => !q || [s.pno,s.name,s.dutyPlace,s.desig,s.shift,s._sheet].some(v => String(v||'').toLowerCase().includes(q))));
+
+      const hList = holidaysByMonth[currentMonth] || [];
+      const hText = hList.length
+        ? 'Public Holidays / Eid: ' + hList.map(h => `${formatDayDate(h.date, currentMonth)} (${h.title})`).join(', ')
+        : '';
+
+      const rowsHtml = items.map((s, idx) => {
+        const prev = Number(s.prev) || 0;
+        const { datesHtml, dutiesHtml, hoursHtml, computedMonthHrs } = getSheetPrintColumns(s, currentMonth);
+        const colITotal = (s.thisMonth !== undefined && s.thisMonth !== null && s.thisMonth !== '' && !isNaN(Number(s.thisMonth)))
+          ? Number(s.thisMonth)
+          : computedMonthHrs;
+        const totalHrs = prev + colITotal;
+        const payable = (s.payable !== undefined && s.payable !== null && !isNaN(Number(s.payable))) ? Number(s.payable) : Math.floor(totalHrs / 24) * 24;
+        const rem = (s.remaining !== undefined && s.remaining !== null && !isNaN(Number(s.remaining))) ? Number(s.remaining) : (totalHrs - payable);
+        return `
+          <tr>
+            <td>${idx + 1}</td>
+            <td>${s.pno || '-'}</td>
+            <td>${s.name || '-'}</td>
+            <td>${s.desig || '-'}</td>
+            <td>${s.dutyPlace || '-'}</td>
+            <td>${datesHtml}</td>
+            <td>${dutiesHtml}</td>
+            <td>${hoursHtml}</td>
+            <td>${colITotal}</td>
+            <td>${prev}</td>
+            <td class="pay-col">${payable}</td>
+            <td>${rem}</td>
+          </tr>`;
+      }).join('');
+
+      document.getElementById('printSummarySheet').innerHTML = `
+        <table class="sum-table">
+          <thead>
+            <tr>
+              <th colspan="12" class="ps-banner-cell">
+                <div class="ps-title">
+                  <h2>Overtime 2027 — ${currentMonth}</h2>
+                </div>
+                ${hText ? `<div class="ps-holidays">${hText}</div>` : ''}
+              </th>
+            </tr>
+            <tr>
+              <th>S.No</th>
+              <th>P.No.</th>
+              <th>Name</th>
+              <th>Desig</th>
+              <th>Duty Place</th>
+              <th>Dated</th>
+              <th>Extra Duty</th>
+              <th>Hours</th>
+              <th>Total Hrs</th>
+              <th>Previous Hrs</th>
+              <th>Payable Hrs</th>
+              <th>Next Balnce</th>
+            </tr>
+          </thead>
+          <tbody>${rowsHtml || '<tr><td colspan="12">No records</td></tr>'}</tbody>
+        </table>
+      `;
+      window.print();
+    }
+
+    function loadMonths() {
+      try {
+        const raw = JSON.parse(localStorage.getItem(MONTHS_KEY) || 'null');
+        if (Array.isArray(raw) && raw.length) months = raw;
+      } catch {}
+      if (!months.includes(currentMonth)) currentMonth = months[months.length - 1] || 'January 2027';
+      const sel = document.getElementById('monthSelect');
+      sel.innerHTML = months.map(m => `<option value="${m}">${m}</option>`).join('');
+      sel.value = currentMonth;
+    }
+    function onMonthChange() { currentMonth = document.getElementById('monthSelect').value; renderList(); }
+    function openAddMonthModal() { if (!requireAdmin()) return; document.getElementById('newMonthInput').value = ''; document.getElementById('monthMsg').textContent = ''; document.getElementById('monthModal').classList.add('open'); }
+    function closeAddMonthModal() { document.getElementById('monthModal').classList.remove('open'); }
+    async function submitAddMonth() {
+      if (!requireAdmin()) return;
+      const m = document.getElementById('newMonthInput').value.trim();
+      if (!m) return;
+      if (!months.includes(m)) { months.push(m); localStorage.setItem(MONTHS_KEY, JSON.stringify(months)); }
+      currentMonth = m; loadMonths();
+      const payload = { action: 'addMonth', month: m };
+      if (navigator.onLine) {
+        setSyncing(true, `Adding ${m}...`);
+        try { await fetch(API_URL, { method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify(payload) }); }
+        catch { const q = getQueue(); q.push(payload); setQueue(q); }
+        finally { setSyncing(false); }
+      } else { const q = getQueue(); q.push(payload); setQueue(q); }
+      closeAddMonthModal();
+    }
+
+    function setSyncing(state, customMsg = '') {
+      const pill = document.getElementById('syncPill'); const txt = document.getElementById('syncText');
+      if (!navigator.onLine) { pill.className = 'sync-pill show offline'; txt.textContent = `Offline — ${getQueue().length} pending change(s)`; return; }
+      if (state) { activeSyncCount++; pill.className = 'sync-pill show'; txt.textContent = customMsg || 'Syncing...'; }
+      else { activeSyncCount = Math.max(0, activeSyncCount - 1); if (activeSyncCount === 0) pill.className = 'sync-pill'; }
+    }
+
+    function toggleManualShift(prefix, customVal = '') {
+      const sel = document.getElementById(prefix + 'Shift'); const inp = document.getElementById(prefix + 'ShiftManual');
+      if (sel.value === 'Manual') { inp.style.display = 'block'; if (customVal) inp.value = customVal; }
+      else { inp.style.display = 'none'; inp.value = ''; }
+    }
     function getShiftValue(prefix) {
       const sel = document.getElementById(prefix + 'Shift').value;
-      if (sel === 'Manual') {
-        return document.getElementById(prefix + 'ShiftManual').value.trim() || 'Manual';
-      }
-      return sel;
+      return sel === 'Manual' ? (document.getElementById(prefix + 'ShiftManual').value.trim() || 'Manual') : sel;
     }
 
     function requireAdmin() { if (isAdmin) return true; openPinModal(); return false; }
@@ -396,64 +873,64 @@
     function verifyPin() {
       if (document.getElementById('pinInput').value.trim() === ADMIN_PIN) {
         isAdmin = true; document.body.classList.add('is-admin'); document.getElementById('adminBtn').textContent = 'Admin Logout'; closePinModal();
-      } else { document.getElementById('pinMsg').style.color = '#991b1b'; document.getElementById('pinMsg').textContent = 'Invalid PIN.'; }
+      } else { document.getElementById('pinMsg').style.color = '#b91c1c'; document.getElementById('pinMsg').textContent = 'Invalid PIN.'; }
     }
 
     function normalizeDayValue(val) {
       if (val === '' || val === null || val === undefined) return '';
-      const str = String(val).trim().toLowerCase();
-      const map = { 'm':'M','e':'E','n':'N','me':'ME','em':'ME','en':'EN','ne':'EN','mn':'MN','nm':'MN','men':'MEN','mne':'MEN','emn':'MEN','enm':'MEN','nme':'MEN','nem':'MEN' };
+      const raw = String(val).trim();
+      const parts = splitMultiEntries(raw);
+      if (parts.length > 1) {
+        return parts.map(p => p.replace(/\s*(?:to|-|–|—)\s*/i, ' to ')).join(', ');
+      }
+      const str = raw.toLowerCase().replace(/\s+/g, '');
+      const map = {
+        'm':'M','e':'E','n':'N',
+        'me':'ME','m+e':'ME','em':'ME','e+m':'ME',
+        'en':'EN','e+n':'EN','ne':'EN','n+e':'EN',
+        'mn':'MN','m+n':'MN','nm':'MN','n+m':'MN',
+        'men':'MEN','m+e+n':'MEN','mne':'MEN','emn':'MEN','enm':'MEN','nme':'MEN','nem':'MEN'
+      };
       if (Object.prototype.hasOwnProperty.call(map, str)) return map[str];
+      const rangeHrs = parseRangeHours(raw);
+      if (rangeHrs !== null) return raw.replace(/\s*(?:to|-|–|—)\s*/i, ' to ');
       const num = parseFloat(str);
-      return isNaN(num) ? str.toUpperCase() : num;
+      return isNaN(num) ? raw.toUpperCase() : num;
     }
 
     function getQueue() { try { return JSON.parse(localStorage.getItem(QUEUE_KEY) || '[]'); } catch { return []; } }
-    function setQueue(q) { localStorage.setItem(QUEUE_KEY, JSON.stringify(q)); updateNetBar(); }
+    function setQueue(q) { localStorage.setItem(QUEUE_KEY, JSON.stringify(q)); setSyncing(false); }
     function saveCache() { localStorage.setItem(CACHE_KEY, JSON.stringify(allData)); }
     function loadCache() { try { const raw = localStorage.getItem(CACHE_KEY); if (raw) allData = JSON.parse(raw); } catch {} }
 
-    function updateNetBar() {
-      const bar = document.getElementById('netBar');
-      const txt = document.getElementById('netText');
-      const qCount = getQueue().length;
-      if (!navigator.onLine) { bar.className = 'net-bar show'; txt.textContent = `Offline — ${qCount} pending change(s).`; }
-      else if (qCount > 0) { bar.className = 'net-bar show online-sync'; txt.textContent = `Online — ${qCount} pending change(s) ready.`; }
-      else { bar.className = 'net-bar'; }
-    }
-
     async function flushQueue() {
-      if (!navigator.onLine) return;
-      const queue = getQueue();
-      if (!queue.length) return;
+      if (!navigator.onLine) { setSyncing(false); return; }
+      const queue = getQueue(); if (!queue.length) return;
+      setSyncing(true, `Syncing ${queue.length} pending change(s)...`);
       const remaining = [];
       for (const item of queue) {
         try {
-          const res = await fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(item) });
+          const res = await fetch(API_URL, { method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify(item) });
           const json = await res.json();
           if (!json.ok) remaining.push(item);
         } catch { remaining.push(item); }
       }
-      setQueue(remaining);
+      setQueue(remaining); setSyncing(false);
       if (!remaining.length) await loadData(false);
     }
 
     async function loadData(showLoading = true) {
-      updateNetBar();
-      loadCache();
+      loadMonths(); loadHolidays(); loadCache();
       if ((allData[TAB_TECH]?.length || allData[TAB_GA]?.length) && showLoading) renderList();
       else if (showLoading) document.getElementById('list').innerHTML = '<div class="meta" style="text-align:center; padding:24px; grid-column:1/-1;">Loading staff...</div>';
-      if (!navigator.onLine) { renderList(); return; }
+      if (!navigator.onLine) { setSyncing(false); renderList(); return; }
+      setSyncing(true, 'Syncing roster...');
       try {
         const res = await fetch(API_URL, { cache: 'no-store' });
         const json = await res.json();
-        if (json.ok) {
-          allData = json.data || { [TAB_TECH]: [], [TAB_GA]: [] };
-          saveCache();
-          renderList();
-          await flushQueue();
-        }
+        if (json.ok) { allData = json.data || { [TAB_TECH]: [], [TAB_GA]: [] }; saveCache(); renderList(); await flushQueue(); }
       } catch { renderList(); }
+      finally { setSyncing(false); }
     }
 
     function switchTab(tab) { currentTab = tab; ['ALL','Tech','GA'].forEach(t => document.getElementById('tab-'+t).classList.toggle('active', t===tab)); renderList(); }
@@ -480,8 +957,7 @@
       document.getElementById('sumCount').textContent = items.length;
       if (!items.length) { document.getElementById('list').innerHTML = '<div class="meta" style="text-align:center; padding:24px; grid-column:1/-1;">No staff record found.</div>'; return; }
       document.getElementById('list').innerHTML = items.map(s => {
-        const isGA = s._sheet === TAB_GA;
-        const uid = `${s._sheet}__${s.row}`;
+        const isGA = s._sheet === TAB_GA; const uid = `${s._sheet}__${s.row}`;
         return `
           <div class="card ${isGA ? 'ga-card' : ''}">
             <div>
@@ -492,8 +968,8 @@
               <div class="meta" onclick="openEntryModal('${s._sheet}', ${s.row})">P.No: ${s.pno || '-'} · ${s.desig || '-'} · ${s.dutyPlace || '-'}</div>
             </div>
             <div class="stats" onclick="openEntryModal('${s._sheet}', ${s.row})">
-              <div class="stat"><small>Prev</small><strong>${s.prev}</strong></div>
               <div class="stat"><small>Month</small><strong>${s.thisMonth}</strong></div>
+              <div class="stat"><small>Prev</small><strong>${s.prev}</strong></div>
               <div class="stat pay"><small>Payable</small><strong>${s.payable}</strong></div>
               <div class="stat"><small>Next Rem</small><strong>${s.remaining}</strong></div>
             </div>
@@ -509,145 +985,234 @@
     async function savePrevDirect(sheet, row, inputId) {
       if (!requireAdmin()) return;
       const val = parseFloat(document.getElementById(inputId).value) || 0;
-      const s = (allData[sheet] || []).find(x => x.row === row);
-      if (!s) return;
-      s.prev = val; saveCache(); renderList();
-      const payload = { action: 'editStaff', sheet, row, staff: { pno:s.pno, name:s.name, desig:s.desig, dutyPlace:s.dutyPlace, shift:s.shift, prev:val } };
-      if (!navigator.onLine) { const q = getQueue(); q.push(payload); setQueue(q); return; }
-      try { await fetch(API_URL, { method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify(payload) }); await loadData(false); }
-      catch { const q = getQueue(); q.push(payload); setQueue(q); }
+      const s = (allData[sheet] || []).find(x => x.row === row); if (!s) return;
+
+      s.prev = val;
+      const total = val + (Number(s.thisMonth) || 0);
+      s.payable = Math.floor(total / 24) * 24;
+      s.remaining = Math.round((total - s.payable) * 100) / 100;
+      saveCache();
+      renderList();
+
+      const payload = {
+        action: 'editStaff',
+        sheet,
+        row,
+        allowPrevUpdate: true,
+        staff: {
+          pno: s.pno,
+          name: s.name,
+          desig: s.desig,
+          dutyPlace: s.dutyPlace,
+          shift: s.shift,
+          prev: val
+        }
+      };
+
+      if (!navigator.onLine) {
+        const q = getQueue();
+        q.push(payload);
+        setQueue(q);
+        return;
+      }
+
+      setSyncing(true, 'Saving previous hours...');
+      try {
+        const res = await fetch(API_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload)
+        });
+        const json = await res.json();
+        if (json && json.ok) {
+          await loadData(false);
+        }
+      } catch {
+        const q = getQueue();
+        q.push(payload);
+        setQueue(q);
+      } finally {
+        setSyncing(false);
+      }
+    }
+
+    function clearEntryInputs() {
+      document.getElementById('rangeStart').value = '';
+      document.getElementById('rangeEnd').value = '';
     }
 
     function openEntryModal(sheet, row) {
-      selectedStaff = (allData[sheet] || []).find(s => s.row === row);
-      if (!selectedStaff) return;
+      selectedStaff = (allData[sheet] || []).find(s => s.row === row); if (!selectedStaff) return;
       selectedStaff._sheet = sheet;
       document.getElementById('mName').textContent = selectedStaff.name;
-      document.getElementById('mMeta').textContent = `${sheet} · P.No: ${selectedStaff.pno} · ${selectedStaff.desig} · ${selectedStaff.shift} · ${selectedStaff.dutyPlace}`;
-      document.getElementById('saveMsg').textContent = ''; document.getElementById('customInput').value = '';
+      document.getElementById('mMeta').textContent = `${currentMonth} · ${sheet} · P.No: ${selectedStaff.pno} · ${selectedStaff.desig} · ${selectedStaff.shift} · ${selectedStaff.dutyPlace}`;
+      document.getElementById('saveMsg').textContent = '';
+      clearEntryInputs();
       updateModalStats(); renderDays(); document.getElementById('entryModal').classList.add('open');
     }
     function closeEntryModal() { document.getElementById('entryModal').classList.remove('open'); }
     function updateModalStats() {
       const s = selectedStaff;
       document.getElementById('mStats').innerHTML = `
-        <div class="stat"><small>Prev</small><strong>${s.prev}</strong></div>
         <div class="stat"><small>Month</small><strong>${s.thisMonth}</strong></div>
+        <div class="stat"><small>Prev Payable</small><strong>${s.prev}</strong></div>
         <div class="stat pay"><small>Payable</small><strong>${s.payable}</strong></div>
-        <div class="stat"><small>Remaining</small><strong>${s.remaining}</strong></div>`;
+        <div class="stat"><small>Next Balance</small><strong>${s.remaining}</strong></div>`;
     }
     function renderDays() {
       document.getElementById('selDayLabel').textContent = selectedDay;
       let html = '';
       for (let d = 1; d <= 31; d++) {
-        const val = selectedStaff.days[d - 1];
-        const hasVal = val !== '' && val !== null && val !== undefined;
-        html += `<button type="button" class="day-btn ${d===selectedDay?'selected':''} ${hasVal?'filled':''}" onclick="selectDay(${d})">${d}<br><strong>${hasVal?val:'-'}</strong></button>`;
+        const val = selectedStaff.days[d - 1]; const hasVal = val !== '' && val !== null && val !== undefined;
+        const shown = hasVal ? formatPlusCode(val) : '-';
+        html += `<button type="button" class="day-btn ${d===selectedDay?'selected':''} ${hasVal?'filled':''}" onclick="selectDay(${d})">${d}<br><strong>${shown}</strong></button>`;
       }
       document.getElementById('daysGrid').innerHTML = html;
     }
-    function selectDay(d) { selectedDay = d; document.getElementById('customInput').value = ''; renderDays(); }
-    function saveCustom() { const raw = document.getElementById('customInput').value.trim(); if (raw) saveCode(raw, false); }
+    function selectDay(d) { selectedDay = d; clearEntryInputs(); renderDays(); }
+    function saveCustom() {
+      const start = document.getElementById('rangeStart').value.trim();
+      const end = document.getElementById('rangeEnd').value.trim();
+      if (!start && !end) return;
+      const raw = (start && end) ? `${start} to ${end}` : (start || end);
+      clearEntryInputs();
+      saveCode(raw, false);
+    }
 
     async function saveCode(val, isClear) {
       if (isClear && !requireAdmin()) return;
       if (!selectedStaff) return;
       const msg = document.getElementById('saveMsg');
       const displayVal = isClear ? '' : normalizeDayValue(val);
+      const calcHrs = isClear ? 0 : computeEntryHours(displayVal);
       const sheet = selectedStaff._sheet || TAB_TECH;
-      const payload = { action:'saveDay', sheet, row:selectedStaff.row, day:selectedDay, value:isClear?'':val };
-      selectedStaff.days[selectedDay - 1] = displayVal; saveCache(); renderDays(); document.getElementById('customInput').value = '';
+      const prevValBackup = selectedStaff.days[selectedDay - 1];
+      const prevStatsBackup = {
+        thisMonth: selectedStaff.thisMonth,
+        payable: selectedStaff.payable,
+        remaining: selectedStaff.remaining
+      };
+      const payload = {
+        action: 'saveDay',
+        sheet,
+        row: selectedStaff.row,
+        day: selectedDay,
+        value: isClear ? '' : displayVal,
+        range: isClear ? '' : displayVal,
+        hours: calcHrs,
+        month: currentMonth
+      };
+
+      selectedStaff.days[selectedDay - 1] = displayVal;
+      const localMonthHrs = computeMonthHoursFromDays(selectedStaff.days);
+      const prevHrs = Number(selectedStaff.prev) || 0;
+      const localTotal = prevHrs + localMonthHrs;
+      selectedStaff.thisMonth = localMonthHrs;
+      selectedStaff.payable = Math.floor(localTotal / 24) * 24;
+      selectedStaff.remaining = Math.round((localTotal - selectedStaff.payable) * 100) / 100;
+      saveCache(); updateModalStats(); renderDays(); renderList();
+      clearEntryInputs();
+
       if (!navigator.onLine) { const q = getQueue(); q.push(payload); setQueue(q); msg.style.color='#92400e'; msg.textContent='Queued offline.'; return; }
-      msg.style.color='#475569'; msg.textContent='Saving...';
+      setSyncing(true, `Saving Day ${selectedDay}...`);
       try {
         const res = await fetch(API_URL, { method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify(payload) });
         const json = await res.json();
         if (json.ok) {
+          if (json.formulaProtected) {
+            selectedStaff.days[selectedDay - 1] = prevValBackup;
+            selectedStaff.thisMonth = prevStatsBackup.thisMonth;
+            selectedStaff.payable = prevStatsBackup.payable;
+            selectedStaff.remaining = prevStatsBackup.remaining;
+            saveCache(); updateModalStats(); renderDays(); renderList();
+            msg.style.color = '#d97706';
+            msg.textContent = `Day ${selectedDay} is protected/formula in Google Sheet — kept unchanged.`;
+            return;
+          }
+
+          const isRangeVal = /\d{1,4}\s*(?:to|-|–|—)\s*\d{1,4}/i.test(String(displayVal));
           if (isClear) selectedStaff.days[selectedDay - 1] = '';
-          else if (json.hours !== '' && json.hours !== undefined && json.hours !== null) selectedStaff.days[selectedDay - 1] = json.hours;
-          if (json.payable !== undefined) selectedStaff.payable = json.payable;
-          if (json.thisMonth !== undefined) selectedStaff.thisMonth = json.thisMonth;
-          if (json.remaining !== undefined) selectedStaff.remaining = json.remaining;
+          else if (!isRangeVal && json.hours !== '' && json.hours !== undefined && json.hours !== null) {
+            selectedStaff.days[selectedDay - 1] = json.hours;
+          } else {
+            selectedStaff.days[selectedDay - 1] = displayVal;
+          }
+
+          if (json.thisMonth !== undefined && json.thisMonth !== null && !isNaN(Number(json.thisMonth))) {
+            selectedStaff.thisMonth = Number(json.thisMonth);
+          }
+          if (json.payable !== undefined && json.payable !== null && !isNaN(Number(json.payable))) {
+            selectedStaff.payable = Number(json.payable);
+          }
+          if (json.remaining !== undefined && json.remaining !== null && !isNaN(Number(json.remaining))) {
+            selectedStaff.remaining = Number(json.remaining);
+          }
+
           saveCache(); updateModalStats(); renderDays(); renderList();
-          msg.style.color='#166534'; msg.textContent=`Saved Day ${selectedDay} = ${selectedStaff.days[selectedDay - 1] || 'Cleared'}`;
+          msg.style.color='#15803d'; msg.textContent=`Saved Day ${selectedDay} = ${formatPlusCode(selectedStaff.days[selectedDay - 1]) || 'Cleared'} (${calcHrs}h)`;
         }
       } catch { const q = getQueue(); q.push(payload); setQueue(q); msg.style.color='#92400e'; msg.textContent='Queued offline.'; }
+      finally { setSyncing(false); }
     }
 
-    function openAddModal() {
-      if (!requireAdmin()) return;
-      document.getElementById('newSheet').value = currentTab===TAB_GA?TAB_GA:TAB_TECH;
-      document.getElementById('newShift').value = 'General';
-      toggleManualShift('new');
-      document.getElementById('addMsg').textContent='';
-      document.getElementById('addModal').classList.add('open');
-    }
+    function openAddModal() { if (!requireAdmin()) return; document.getElementById('newSheet').value = currentTab===TAB_GA?TAB_GA:TAB_TECH; document.getElementById('newShift').value = 'General'; toggleManualShift('new'); document.getElementById('addMsg').textContent=''; document.getElementById('addModal').classList.add('open'); }
     function closeAddModal() { document.getElementById('addModal').classList.remove('open'); }
     async function submitAddStaff() {
       if (!requireAdmin()) return;
       const payload = { action:'addStaff', sheet:document.getElementById('newSheet').value, staff:{ pno:document.getElementById('newPno').value.trim(), name:document.getElementById('newName').value.trim(), desig:document.getElementById('newDesig').value.trim(), dutyPlace:document.getElementById('newDuty').value.trim(), shift:getShiftValue('new'), prev:0 } };
       if (!payload.staff.pno || !payload.staff.name) { document.getElementById('addMsg').textContent='P.No. and Name required.'; return; }
-      const res = await fetch(API_URL, { method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify(payload) });
-      const json = await res.json();
-      if (json.ok) { ['newPno','newName','newDesig','newDuty','newShiftManual'].forEach(id=>document.getElementById(id).value=''); closeAddModal(); await loadData(false); }
+      setSyncing(true, 'Adding staff...');
+      try {
+        const res = await fetch(API_URL, { method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify(payload) });
+        const json = await res.json();
+        if (json.ok) { ['newPno','newName','newDesig','newDuty','newShiftManual'].forEach(id=>document.getElementById(id).value=''); closeAddModal(); await loadData(false); }
+      } finally { setSyncing(false); }
     }
 
-    function openEditWindow() {
-      if (!requireAdmin()) return;
-      const pool = sortItems(getMergedPool()); if (!pool.length) return;
-      const sel = document.getElementById('editStaffSelect');
-      sel.innerHTML = pool.map(s => `<option value="${s._sheet}__${s.row}">${s._sheet} — ${s.name} (P.No: ${s.pno})</option>`).join('');
-      if (selectedStaff) sel.value = `${selectedStaff._sheet}__${selectedStaff.row}`;
-      fillEditForm(); document.getElementById('editMsg').textContent=''; document.getElementById('editModal').classList.add('open');
-    }
+    function openEditWindow() { if (!requireAdmin()) return; editTarget = null; document.getElementById('editSearch').value = ''; document.getElementById('editFormFields').style.display = 'none'; document.getElementById('editSheetLabel').textContent = '-'; document.getElementById('editMsg').textContent = ''; renderEditSearchResults(); document.getElementById('editModal').classList.add('open'); }
     function closeEditModal() { document.getElementById('editModal').classList.remove('open'); }
-    function fillEditForm() {
-      const [sheet, rowStr] = document.getElementById('editStaffSelect').value.split('__');
-      document.getElementById('editSheetLabel').textContent = sheet;
-      const s = (allData[sheet] || []).find(x => x.row === Number(rowStr)); if (!s) return;
-      document.getElementById('editPno').value = s.pno||''; document.getElementById('editName').value = s.name||'';
-      document.getElementById('editDesig').value = s.desig||''; document.getElementById('editDuty').value = s.dutyPlace||'';
+    function renderEditSearchResults() {
+      const q = document.getElementById('editSearch').value.trim().toLowerCase();
+      const pool = sortItems(getMergedPool()).filter(s => !q || [s.pno,s.name,s.dutyPlace,s.desig,s.shift,s._sheet].some(v => String(v||'').toLowerCase().includes(q)));
+      const box = document.getElementById('editResults');
+      if (!pool.length) { box.innerHTML = '<div class="pick-item">No matching staff</div>'; return; }
+      box.innerHTML = pool.slice(0, 30).map(s => { const active = editTarget && editTarget._sheet === s._sheet && editTarget.row === s.row; return `<div class="pick-item ${active?'active':''}" onclick="selectEditStaff('${s._sheet}', ${s.row})"><span>${s.name} (P.No: ${s.pno})</span><span class="badge">${s._sheet}</span></div>`; }).join('');
+    }
+    function selectEditStaff(sheet, row) {
+      const s = (allData[sheet] || []).find(x => x.row === row); if (!s) return;
+      editTarget = { ...s, _sheet: sheet }; document.getElementById('editSheetLabel').textContent = sheet;
+      document.getElementById('editPno').value = s.pno||''; document.getElementById('editName').value = s.name||''; document.getElementById('editDesig').value = s.desig||''; document.getElementById('editDuty').value = s.dutyPlace||'';
       const preset = ['General','Evening','E/N','1st','2nd','3rd','4th'];
-      if (preset.includes(s.shift)) {
-        document.getElementById('editShift').value = s.shift;
-        toggleManualShift('edit');
-      } else {
-        document.getElementById('editShift').value = 'Manual';
-        toggleManualShift('edit', s.shift || '');
-      }
+      if (preset.includes(s.shift)) { document.getElementById('editShift').value = s.shift; toggleManualShift('edit'); }
+      else { document.getElementById('editShift').value = 'Manual'; toggleManualShift('edit', s.shift || ''); }
+      document.getElementById('editFormFields').style.display = 'block'; renderEditSearchResults();
     }
     async function submitEditStaff() {
-      if (!requireAdmin()) return;
-      const [sheet, rowStr] = document.getElementById('editStaffSelect').value.split('__');
-      const row = Number(rowStr); const s = (allData[sheet] || []).find(x => x.row === row);
-      const payload = { action:'editStaff', sheet, row, staff:{ pno:document.getElementById('editPno').value.trim(), name:document.getElementById('editName').value.trim(), desig:document.getElementById('editDesig').value.trim(), dutyPlace:document.getElementById('editDuty').value.trim(), shift:getShiftValue('edit'), prev:s?(parseFloat(s.prev)||0):0 } };
-      const res = await fetch(API_URL, { method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify(payload) });
-      const json = await res.json();
-      if (json.ok) { closeEditModal(); await loadData(false); }
+      if (!requireAdmin() || !editTarget) return;
+      const payload = { action:'editStaff', sheet:editTarget._sheet, row:editTarget.row, staff:{ pno:document.getElementById('editPno').value.trim(), name:document.getElementById('editName').value.trim(), desig:document.getElementById('editDesig').value.trim(), dutyPlace:document.getElementById('editDuty').value.trim(), shift:getShiftValue('edit'), prev:parseFloat(editTarget.prev)||0 } };
+      setSyncing(true, 'Updating staff...');
+      try { const res = await fetch(API_URL, { method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify(payload) }); const json = await res.json(); if (json.ok) { closeEditModal(); await loadData(false); } } finally { setSyncing(false); }
     }
 
-    function openDeleteWindow() {
-      if (!requireAdmin()) return;
-      const pool = sortItems(getMergedPool()); if (!pool.length) return;
-      const sel = document.getElementById('deleteStaffSelect');
-      sel.innerHTML = pool.map(s => `<option value="${s._sheet}__${s.row}">${s._sheet} — ${s.name} (P.No: ${s.pno})</option>`).join('');
-      document.getElementById('delSheetLabel').textContent = sel.value.split('__')[0];
-      sel.onchange = () => { document.getElementById('delSheetLabel').textContent = sel.value.split('__')[0]; };
-      document.getElementById('delMsg').textContent=''; document.getElementById('deleteModal').classList.add('open');
-    }
+    function openDeleteWindow() { if (!requireAdmin()) return; delTarget = null; document.getElementById('delSearch').value = ''; document.getElementById('delSheetLabel').textContent = '-'; document.getElementById('delMsg').textContent = ''; renderDelSearchResults(); document.getElementById('deleteModal').classList.add('open'); }
     function closeDeleteModal() { document.getElementById('deleteModal').classList.remove('open'); }
+    function renderDelSearchResults() {
+      const q = document.getElementById('delSearch').value.trim().toLowerCase();
+      const pool = sortItems(getMergedPool()).filter(s => !q || [s.pno,s.name,s.dutyPlace,s.desig,s.shift,s._sheet].some(v => String(v||'').toLowerCase().includes(q)));
+      const box = document.getElementById('delResults');
+      if (!pool.length) { box.innerHTML = '<div class="pick-item">No matching staff</div>'; return; }
+      box.innerHTML = pool.slice(0, 30).map(s => { const active = delTarget && delTarget._sheet === s._sheet && delTarget.row === s.row; return `<div class="pick-item ${active?'del-active':''}" onclick="selectDelStaff('${s._sheet}', ${s.row})"><span>${s.name} (P.No: ${s.pno})</span><span class="badge">${s._sheet}</span></div>`; }).join('');
+    }
+    function selectDelStaff(sheet, row) { const s = (allData[sheet] || []).find(x => x.row === row); if (!s) return; delTarget = { ...s, _sheet: sheet }; document.getElementById('delSheetLabel').textContent = sheet; renderDelSearchResults(); }
     async function submitDeleteStaff() {
-      if (!requireAdmin()) return;
-      const [sheet, rowStr] = document.getElementById('deleteStaffSelect').value.split('__');
-      const row = Number(rowStr); const s = (allData[sheet] || []).find(x => x.row === row);
-      if (!s || !confirm(`Delete "${s.name}" from ${sheet}?`)) return;
-      const res = await fetch(API_URL, { method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify({ action:'deleteStaff', sheet, row }) });
-      const json = await res.json();
-      if (json.ok) { closeEntryModal(); closeDeleteModal(); await loadData(false); }
+      if (!requireAdmin() || !delTarget) return;
+      if (!confirm(`Delete "${delTarget.name}" from ${delTarget._sheet}?`)) return;
+      setSyncing(true, 'Deleting staff...');
+      try { const res = await fetch(API_URL, { method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify({ action:'deleteStaff', sheet:delTarget._sheet, row:delTarget.row }) }); const json = await res.json(); if (json.ok) { closeEntryModal(); closeDeleteModal(); await loadData(false); } } finally { setSyncing(false); }
     }
 
-    window.addEventListener('online', () => { updateNetBar(); flushQueue(); });
-    window.addEventListener('offline', updateNetBar);
+    window.addEventListener('online', () => { setSyncing(false); flushQueue(); });
+    window.addEventListener('offline', () => setSyncing(false));
     loadData(true);
   </script>
 </body>
