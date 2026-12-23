@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Overtime 2027</title>
+  <title>Overtime</title>
   <style>
     :root {
       --bg: #eef2ff;
@@ -36,28 +36,33 @@
     .header {
       background: linear-gradient(135deg, #1e1b4b 0%, #1d4ed8 55%, #0f766e 100%);
       color: #f8fafc; padding: 16px 20px; border-radius: var(--radius); margin-bottom: 12px;
-      display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
+      display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap;
       box-shadow: var(--shadow); border: 1px solid rgba(255,255,255,0.16);
     }
     .brand { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
     .header h1 { font-size: 21px; font-weight: 800; letter-spacing: -0.01em; }
+    .brand-sub { font-size: 12px; color: #fde047; font-weight: 700; display: none; }
+    body.is-admin .brand-sub { display: block; }
 
-    .hdr-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; justify-content: flex-end; }
+    .hdr-actions {
+      display: flex; gap: 8px; flex-wrap: wrap; align-items: center; justify-content: flex-end;
+    }
     .hdr-btn {
       border: 1px solid rgba(255,255,255,0.28); background: rgba(15,23,42,0.35); color: #fff;
-      padding: 9px 14px; border-radius: 10px; font-size: 14px; font-weight: 700; cursor: pointer;
+      padding: 9px 13px; border-radius: 10px; font-size: 13.5px; font-weight: 700; cursor: pointer;
       display: inline-flex; align-items: center; justify-content: center; gap: 6px; white-space: nowrap;
-      transition: transform 0.12s ease, background 0.15s ease;
+      min-height: 38px; transition: transform 0.12s ease, background 0.15s ease;
     }
-    .hdr-btn:hover { transform: translateY(-1px); background: rgba(15,23,42,0.55); }
-    .hdr-btn.admin { order: 1; background: #fde047; color: #1e1b4b; border-color: #facc15; }
-    body.is-admin .hdr-btn.admin { background: #fef3c7; color: #78350f; border-color: #fcd34d; }
-    .hdr-btn.add { order: 2; background: #10b981; border-color: #059669; color: #052e16; }
-    .hdr-btn.month { order: 3; background: #a7f3d0; border-color: #34d399; color: #064e3b; }
-    .hdr-btn.holiday { order: 4; background: #fed7aa; border-color: #fb923c; color: #7c2d12; }
-    .hdr-btn.edit { order: 5; background: #38bdf8; border-color: #0284c7; color: #082f49; }
-    .hdr-btn.del { order: 6; background: #fb7185; border-color: #e11d48; color: #4c0519; }
-    .hdr-btn.print-sum { order: 7; background: #f8fafc; border-color: #cbd5e1; color: #0f172a; }
+    .hdr-btn:hover { transform: translateY(-1px); filter: brightness(1.05); }
+
+    .hdr-btn.add { background: #10b981; border-color: #34d399; color: #052e16; }
+    .hdr-btn.edit { background: #38bdf8; border-color: #7dd3fc; color: #082f49; }
+    .hdr-btn.del { background: #fb7185; border-color: #fda4af; color: #4c0519; }
+    .hdr-btn.month { background: #a7f3d0; border-color: #6ee7b7; color: #064e3b; }
+    .hdr-btn.holiday { background: #fed7aa; border-color: #fdba74; color: #7c2d12; }
+    .hdr-btn.print-sum { background: #f8fafc; border-color: #cbd5e1; color: #0f172a; }
+    .hdr-btn.admin { background: #fde047; border-color: #facc15; color: #1e1b4b; }
+    body.is-admin .hdr-btn.admin { background: #fef3c7; border-color: #fcd34d; color: #78350f; }
 
     .admin-only { display: none; }
     body.is-admin .admin-only { display: inline-flex; }
@@ -192,8 +197,14 @@
     @media (max-width: 1080px) { .toolbar { grid-template-columns: 1fr 1fr; } }
     @media (max-width: 620px) {
       body { padding: 10px; }
-      .header { padding: 14px; }
-      .hdr-actions { width: 100%; justify-content: flex-start; }
+      .header { padding: 14px; gap: 10px; }
+      .hdr-actions {
+        width: 100%;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 7px;
+      }
+      .hdr-btn { width: 100%; padding: 9px 10px; font-size: 12.5px; min-height: 38px; }
       .toolbar { grid-template-columns: minmax(0, 1fr); padding: 10px; }
       .grid-list { grid-template-columns: minmax(0, 1fr); gap: 10px; }
       .card { padding: 13px; }
@@ -204,96 +215,43 @@
 
     @media print {
       @page {
-        size: landscape;
-        margin: 4mm 3.5mm 9mm 3.5mm;
+        size: portrait;
+        margin: 3.5mm 3mm 8mm 3mm;
         @bottom-right {
           content: "Page " counter(page) " of " counter(pages);
           font-family: Arial, sans-serif;
-          font-size: 9px;
+          font-size: 7.5px;
           font-weight: 700;
           color: #111;
         }
       }
-      html, body {
-        width: 100% !important;
-        height: auto !important;
-        overflow: visible !important;
-        background: #fff !important;
-        padding: 0 !important;
-        margin: 0 !important;
-      }
+      html, body { width: 100% !important; height: auto !important; overflow: visible !important; background: #fff !important; padding: 0 !important; margin: 0 !important; }
       .app, .modal-bg, .sync-pill { display: none !important; }
-      #printSummarySheet {
-        display: block !important;
-        width: 100% !important;
-        color: #000;
-        font-family: Arial, sans-serif;
-      }
-      .sum-table {
-        width: 100% !important;
-        border-collapse: collapse;
-        font-size: 9px;
-        line-height: 1.2;
-        table-layout: auto;
-      }
+      #printSummarySheet { display: block !important; width: 100% !important; color: #000; font-family: Arial, sans-serif; }
+      .sum-table { width: 100% !important; border-collapse: collapse; font-size: 6.9px; line-height: 1.12; table-layout: auto; }
       .sum-table thead { display: table-header-group; }
-      .sum-table th, .sum-table td {
-        border: 0.7px solid #000;
-        padding: 2px 5px;
-        vertical-align: top;
-      }
-      .sum-table th.ps-banner-cell {
-        border: none !important;
-        background: #fff !important;
-        padding: 0 0 3px 0 !important;
-        text-align: left !important;
-        white-space: normal !important;
-        font-weight: 400 !important;
-      }
-      .ps-title { border-bottom: 1.2px solid #000; padding-bottom: 2px; margin-bottom: 3px; }
-      .ps-title h2 { font-size: 13.5px; margin: 0; font-weight: 800; }
-      .ps-holidays {
-        font-size: 9px;
-        line-height: 1.18;
-        margin-bottom: 3px;
-        padding: 1.5px 5px;
-        border: 0.8px solid #000;
-        background: #f8fafc;
-        font-weight: 700;
-      }
-      .sum-table th {
-        background: #dbeafe !important;
-        color: #0f172a !important;
-        font-weight: 800;
-        font-size: 9px;
-        white-space: nowrap;
-        -webkit-print-color-adjust: exact;
-        print-color-adjust: exact;
-      }
-      .sum-table td.pay-col {
-        background: #eff6ff !important;
-        font-weight: 800;
-        text-align: center;
-        -webkit-print-color-adjust: exact;
-        print-color-adjust: exact;
-      }
-
-      .sum-table th:nth-child(1), .sum-table td:nth-child(1) { text-align: right; white-space: nowrap; }
-      .sum-table th:nth-child(2), .sum-table td:nth-child(2) { text-align: right; white-space: nowrap; }
-      .sum-table th:nth-child(3), .sum-table td:nth-child(3) { white-space: nowrap; }
-      .sum-table th:nth-child(4), .sum-table td:nth-child(4) { white-space: nowrap; }
-      .sum-table th:nth-child(5), .sum-table td:nth-child(5) { white-space: nowrap; }
-      .sum-table th:nth-child(6), .sum-table td:nth-child(6) { white-space: nowrap; }
-      .sum-table th:nth-child(7), .sum-table td:nth-child(7) { white-space: nowrap; }
-      .sum-table th:nth-child(8), .sum-table td:nth-child(8) { text-align: left; white-space: nowrap; }
-      .sum-table th:nth-child(9), .sum-table td:nth-child(9) { text-align: center; font-weight: 700; white-space: nowrap; }
-      .sum-table th:nth-child(10), .sum-table td:nth-child(10) { text-align: right; white-space: nowrap; }
-      .sum-table th:nth-child(11), .sum-table td:nth-child(11) { text-align: center; white-space: nowrap; }
-      .sum-table th:nth-child(12), .sum-table td:nth-child(12) { text-align: right; white-space: nowrap; }
-
+      .sum-table th, .sum-table td { border: 0.6px solid #000; padding: 1px 2px; vertical-align: top; }
+      .sum-table th.ps-banner-cell { border: none !important; background: #fff !important; padding: 0 0 2px 0 !important; text-align: left !important; }
+      .ps-title { border-bottom: 1px solid #000; padding-bottom: 1.5px; margin-bottom: 2px; }
+      .ps-title h2 { font-size: 11px; margin: 0; font-weight: 800; }
+      .ps-holidays { font-size: 7.1px; line-height: 1.12; margin-bottom: 2px; padding: 1px 3px; border: 0.65px solid #000; background: #f8fafc; font-weight: 700; }
+      .sum-table th { background: #dbeafe !important; color: #0f172a !important; font-weight: 800; font-size: 6.8px; white-space: nowrap; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .sum-table td.pay-col { background: #eff6ff !important; font-weight: 800; text-align: center; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .sum-table th:nth-child(1), .sum-table td:nth-child(1) { width: 1%; white-space: nowrap; text-align: center; }
+      .sum-table th:nth-child(2), .sum-table td:nth-child(2) { width: 1%; white-space: nowrap; text-align: right; }
+      .sum-table th:nth-child(3), .sum-table td:nth-child(3) { white-space: nowrap; text-align: left; }
+      .sum-table th:nth-child(4), .sum-table td:nth-child(4) { width: 1%; white-space: nowrap; text-align: left; }
+      .sum-table th:nth-child(5), .sum-table td:nth-child(5) { white-space: nowrap; text-align: left; }
+      .sum-table th:nth-child(6), .sum-table td:nth-child(6) { width: 1%; white-space: nowrap; text-align: left; }
+      .sum-table th:nth-child(7), .sum-table td:nth-child(7) { width: 1%; white-space: nowrap; text-align: left; }
+      .sum-table th:nth-child(8), .sum-table td:nth-child(8) { width: 1%; white-space: nowrap; text-align: center; }
+      .sum-table th:nth-child(9), .sum-table td:nth-child(9) { width: 1%; white-space: nowrap; text-align: center; font-weight: 700; }
+      .sum-table th:nth-child(10), .sum-table td:nth-child(10) { width: 1%; white-space: nowrap; text-align: right; }
+      .sum-table th:nth-child(11), .sum-table td:nth-child(11) { width: 1%; white-space: nowrap; text-align: center; }
+      .sum-table th:nth-child(12), .sum-table td:nth-child(12) { width: 1%; white-space: nowrap; text-align: right; }
       .sum-table tr { break-inside: avoid; page-break-inside: avoid; }
-      .ot-stack { display: flex; flex-direction: column; gap: 1px; }
-      .ot-item { white-space: nowrap; line-height: 1.24; font-weight: 600; }
+      .ot-stack { display: flex; flex-direction: column; gap: 0.5px; }
+      .ot-item { white-space: nowrap; line-height: 1.12; font-weight: 600; }
     }
   </style>
 </head>
@@ -301,16 +259,17 @@
   <div class="app">
     <div class="header">
       <div class="brand">
-        <h1>Overtime 2027</h1>
+        <h1 id="appTitle">Overtime</h1>
+        <div class="brand-sub">Admin Mode Active</div>
       </div>
       <div class="hdr-actions">
-        <button type="button" class="hdr-btn admin" id="adminBtn" onclick="toggleAdmin()">Admin Login</button>
         <button type="button" class="hdr-btn add admin-only" onclick="openAddModal()">+ Add Staff</button>
-        <button type="button" class="hdr-btn month admin-only" onclick="openAddMonthModal()">+ Add Month</button>
-        <button type="button" class="hdr-btn holiday admin-only" onclick="openHolidayModal()">Holidays / Eid</button>
         <button type="button" class="hdr-btn edit admin-only" onclick="openEditWindow()">Edit Staff</button>
         <button type="button" class="hdr-btn del admin-only" onclick="openDeleteWindow()">Delete Staff</button>
-        <button type="button" class="hdr-btn print-sum" onclick="printSummary()">Summary Print</button>
+        <button type="button" class="hdr-btn month admin-only" onclick="openAddMonthModal()">+ Add Month</button>
+        <button type="button" class="hdr-btn holiday admin-only" onclick="openHolidayModal()">Holidays / Eid</button>
+        <button type="button" class="hdr-btn print-sum" onclick="printSummary()">Print</button>
+        <button type="button" class="hdr-btn admin" id="adminBtn" onclick="toggleAdmin()">Admin Login</button>
       </div>
     </div>
 
@@ -377,11 +336,14 @@
         </div>
         <button type="button" class="save-btn" onclick="saveCustom()">Save</button>
       </div>
+      <div class="input-row" style="margin-top:8px;">
+        <input type="text" id="dayDutyInput" class="form-field" style="margin:0; flex:1;" placeholder="Optional Duty Place for this day (e.g. Emergency / Ward 4)" onkeydown="if(event.key==='Enter')saveCustom()" />
+      </div>
       <div class="msg" id="saveMsg"></div>
     </div>
   </div>
 
-  <!-- Public Holiday / Eid Modal (Admin Only) -->
+  <!-- Public Holiday / Eid Modal -->
   <div class="modal-bg" id="holidayModal">
     <div class="modal narrow" style="max-width:480px;">
       <div class="modal-head">
@@ -404,8 +366,8 @@
         <div class="modal-title">Add Month</div>
         <button type="button" class="close-btn" onclick="closeAddMonthModal()">×</button>
       </div>
-      <label class="form-label">Month Label (e.g. February 2027)</label>
-      <input type="text" id="newMonthInput" class="form-field" placeholder="e.g. February 2027" />
+      <label class="form-label">Month Name (e.g. February)</label>
+      <input type="text" id="newMonthInput" class="form-field" placeholder="e.g. February" />
       <button type="button" class="save-btn" style="width:100%; background:#059669;" onclick="submitAddMonth()">Add Month</button>
       <div class="msg" id="monthMsg"></div>
     </div>
@@ -509,15 +471,23 @@
     const ADMIN_PIN = '1234';
     const TAB_TECH = 'Tech';
     const TAB_GA = 'GA';
-    const CACHE_KEY = 'ot2027_clean_cache_v36';
-    const QUEUE_KEY = 'ot2027_clean_queue_v36';
-    const MONTHS_KEY = 'ot2027_months_v5';
-    const HOLIDAYS_KEY = 'ot2027_holidays_v4';
+    const DEFAULT_MONTHS = [
+      'January', 'February', 'March', 'April', 'May', 'June',
+      'July', 'August', 'September', 'October', 'November', 'December'
+    ];
+    const CACHE_KEY = 'ot_clean_cache_v45';
+    const QUEUE_KEY = 'ot_clean_queue_v45';
+    const MONTHS_KEY = 'ot_months_v10';
+    const SHEET_YEAR_KEY = 'ot_sheet_year_v3';
+    const HOLIDAYS_KEY = 'ot_holidays_v7';
+    const DAY_DUTY_KEY = 'ot_day_duty_v4';
 
     let allData = { [TAB_TECH]: [], [TAB_GA]: [] };
-    let months = ['January 2027'];
-    let currentMonth = 'January 2027';
+    let months = [...DEFAULT_MONTHS];
+    let sheetYear = '2027';
+    let currentMonth = 'January';
     let holidaysByMonth = {};
+    let dayDutyMap = {};
     let currentTab = 'ALL';
     let isAdmin = false;
     let selectedStaff = null;
@@ -526,16 +496,31 @@
     let delTarget = null;
     let activeSyncCount = 0;
 
-    function loadHolidays() {
-      try {
-        const raw = JSON.parse(localStorage.getItem(HOLIDAYS_KEY) || '{}');
-        if (raw && typeof raw === 'object') holidaysByMonth = raw;
-      } catch {}
+    function normalizeMonthOnly(label) { return String(label || '').trim().replace(/\s+\b20\d{2}\b$/, ''); }
+    function extractYearFromText(text) { const m = String(text || '').match(/\b(20\d{2})\b/); return m ? m[1] : ''; }
+    function applyYearTitle() {
+      const yr = sheetYear || '2027';
+      document.title = `Overtime ${yr}`;
+      const h1 = document.getElementById('appTitle');
+      if (h1) h1.textContent = `Overtime ${yr}`;
     }
+
+    function loadDayDutyMap() { try { const raw = JSON.parse(localStorage.getItem(DAY_DUTY_KEY) || '{}'); if (raw && typeof raw === 'object') dayDutyMap = raw; } catch {} }
+    function saveDayDutyMap() { localStorage.setItem(DAY_DUTY_KEY, JSON.stringify(dayDutyMap)); }
+    function getDayDutyKey(sheet, row, month, day) { return `${sheet}__${row}__${normalizeMonthOnly(month)}__${day}`; }
+    function getDayDutyPlace(staff, month, day) { return (dayDutyMap[getDayDutyKey(staff._sheet || TAB_TECH, staff.row, month, day)] || '').trim(); }
+    function setDayDutyPlace(staff, month, day, place) {
+      const k = getDayDutyKey(staff._sheet || TAB_TECH, staff.row, month, day);
+      const clean = String(place || '').trim();
+      if (clean) dayDutyMap[k] = clean; else delete dayDutyMap[k];
+      saveDayDutyMap();
+    }
+
+    function loadHolidays() { try { const raw = JSON.parse(localStorage.getItem(HOLIDAYS_KEY) || '{}'); if (raw && typeof raw === 'object') holidaysByMonth = raw; } catch {} }
     function saveHolidays() { localStorage.setItem(HOLIDAYS_KEY, JSON.stringify(holidaysByMonth)); }
 
     function getMonthNumberAndYear(monthLabel) {
-      const label = String(monthLabel || '').toLowerCase();
+      const label = normalizeMonthOnly(monthLabel).toLowerCase();
       const monthMap = {
         january: 1, jan: 1, february: 2, feb: 2, march: 3, mar: 3, april: 4, apr: 4,
         may: 5, june: 6, jun: 6, july: 7, jul: 7, august: 8, aug: 8,
@@ -543,10 +528,8 @@
       };
       let mNum = 1;
       for (const [k, v] of Object.entries(monthMap)) { if (label.includes(k)) { mNum = v; break; } }
-      const yearMatch = label.match(/\b(20\d{2})\b/);
-      const yYear = yearMatch ? yearMatch[1] : '2027';
-      const yShort = yYear.slice(-2);
-      return { mNum, yYear, yShort };
+      const yYear = extractYearFromText(monthLabel) || sheetYear || '2027';
+      return { mNum, yYear, yShort: yYear.slice(-2) };
     }
 
     function formatDayDate(dayVal, monthLabel) {
@@ -566,7 +549,6 @@
       document.getElementById('holidayModal').classList.add('open');
     }
     function closeHolidayModal() { document.getElementById('holidayModal').classList.remove('open'); }
-
     function addHoliday() {
       if (!requireAdmin()) return;
       const date = document.getElementById('hDateInput').value.trim();
@@ -579,94 +561,57 @@
       document.getElementById('hNameInput').value = '';
       renderHolidayList();
     }
-    function removeHoliday(idx) {
-      if (!requireAdmin()) return;
-      (holidaysByMonth[currentMonth] || []).splice(idx, 1);
-      saveHolidays();
-      renderHolidayList();
-    }
+    function removeHoliday(idx) { if (!requireAdmin()) return; (holidaysByMonth[currentMonth] || []).splice(idx, 1); saveHolidays(); renderHolidayList(); }
     function renderHolidayList() {
       const list = holidaysByMonth[currentMonth] || [];
       const box = document.getElementById('holidayList');
       if (!list.length) { box.innerHTML = '<div class="holiday-row">No holidays added for this month.</div>'; return; }
-      box.innerHTML = list.map((h, i) => `
-        <div class="holiday-row">
-          <span><strong>${formatDayDate(h.date, currentMonth)}:</strong> ${h.title}</span>
-          <button type="button" class="h-del" onclick="removeHoliday(${i})">Remove</button>
-        </div>`).join('');
+      box.innerHTML = list.map((h, i) => `<div class="holiday-row"><span><strong>${formatDayDate(h.date, currentMonth)}:</strong> ${h.title}</span><button type="button" class="h-del" onclick="removeHoliday(${i})">Remove</button></div>`).join('');
     }
 
     function parseTimeToMinutes(token) {
       const s = String(token || '').trim().replace(/\D/g, '');
       if (s.length === 3 || s.length === 4) {
-        const padded = s.padStart(4, '0');
-        const h = parseInt(padded.slice(0, 2), 10);
-        const m = parseInt(padded.slice(2, 4), 10);
+        const p = s.padStart(4, '0');
+        const h = parseInt(p.slice(0, 2), 10), m = parseInt(p.slice(2, 4), 10);
         if (h >= 0 && h <= 24 && m >= 0 && m < 60) return h * 60 + m;
       }
-      if (s.length === 1 || s.length === 2) {
-        const h = parseInt(s, 10);
-        if (h >= 0 && h <= 24) return h * 60;
-      }
+      if (s.length === 1 || s.length === 2) { const h = parseInt(s, 10); if (h >= 0 && h <= 24) return h * 60; }
       return null;
     }
-
     function parseRangeHours(raw) {
       const m = String(raw || '').trim().match(/(\d{1,4})\s*(?:to|-|–|—)\s*(\d{1,4})/i);
       if (!m) return null;
-      const startMin = parseTimeToMinutes(m[1]);
-      const endMin = parseTimeToMinutes(m[2]);
-      if (startMin === null || endMin === null) return null;
-      let diff = endMin - startMin;
-      if (diff <= 0) diff += 24 * 60;
+      const sMin = parseTimeToMinutes(m[1]), eMin = parseTimeToMinutes(m[2]);
+      if (sMin === null || eMin === null) return null;
+      let diff = eMin - sMin; if (diff <= 0) diff += 1440;
       return Math.round((diff / 60) * 100) / 100;
     }
-
     function splitMultiEntries(raw) {
-      const s = String(raw || '').trim();
-      if (!s) return [];
+      const s = String(raw || '').trim(); if (!s) return [];
       const rangeMatches = [...s.matchAll(/\d{1,4}\s*(?:to|-|–|—)\s*\d{1,4}/gi)];
       if (rangeMatches.length > 1) return rangeMatches.map(m => m[0].trim());
       if (rangeMatches.length === 1 && s.replace(rangeMatches[0][0], '').trim() === '') return [rangeMatches[0][0].trim()];
       return s.split(/[,;/|\n]+/).map(x => x.trim()).filter(Boolean);
     }
-
     function computeEntryHours(val) {
       if (val === '' || val === null || val === undefined) return 0;
-      const slots = codeToSlots(val);
-      let sum = 0;
-      for (const sl of slots) {
-        if (typeof sl.hrs === 'number' && !isNaN(sl.hrs)) sum += sl.hrs;
-      }
-      return Math.round(sum * 100) / 100;
+      return Math.round(codeToSlots(val).reduce((sum, sl) => sum + (typeof sl.hrs === 'number' && !isNaN(sl.hrs) ? sl.hrs : 0), 0) * 100) / 100;
     }
-
     function computeMonthHoursFromDays(days) {
       if (!Array.isArray(days)) return 0;
       let total = 0;
-      for (let d = 0; d < 31; d++) {
-        const v = days[d];
-        if (v !== '' && v !== null && v !== undefined && String(v).trim() !== '0') {
-          total += computeEntryHours(v);
-        }
-      }
+      for (let d = 0; d < 31; d++) { const v = days[d]; if (v !== '' && v !== null && v !== undefined && String(v).trim() !== '0') total += computeEntryHours(v); }
       return Math.round(total * 100) / 100;
     }
-
     function formatPlusCode(val) {
       if (val === '' || val === null || val === undefined) return '';
       const raw = String(val).trim();
-      const parts = splitMultiEntries(raw);
-      if (parts.length > 1) {
-        const sum = computeEntryHours(raw);
-        if (sum > 0) return String(sum);
-      }
+      if (splitMultiEntries(raw).length > 1) { const sum = computeEntryHours(raw); if (sum > 0) return String(sum); }
       const k = raw.toUpperCase().replace(/\s+/g, '');
       const map = {
-        'M': 'M', 'E': 'E', 'N': 'N',
-        'ME': 'M+E', 'M+E': 'M+E', 'EM': 'M+E', 'E+M': 'M+E',
-        'EN': 'E+N', 'E+N': 'E+N', 'NE': 'E+N', 'N+E': 'E+N',
-        'MN': 'M+N', 'M+N': 'M+N', 'NM': 'M+N', 'N+M': 'M+N',
+        'M': 'M', 'E': 'E', 'N': 'N', 'ME': 'M+E', 'M+E': 'M+E', 'EM': 'M+E', 'E+M': 'M+E',
+        'EN': 'E+N', 'E+N': 'E+N', 'NE': 'E+N', 'N+E': 'E+N', 'MN': 'M+N', 'M+N': 'M+N', 'NM': 'M+N', 'N+M': 'M+N',
         'MEN': 'M+E+N', 'M+E+N': 'M+E+N', 'MNE': 'M+E+N', 'EMN': 'M+E+N', 'ENM': 'M+E+N', 'NME': 'M+E+N', 'NEM': 'M+E+N',
         '6': 'M', '12': 'M+E', '18': 'M+E+N', '24': 'M+E+N'
       };
@@ -674,59 +619,43 @@
       const rangeHrs = parseRangeHours(raw);
       return rangeHrs !== null ? String(rangeHrs) : raw;
     }
-
     function codeToSlots(val) {
       const raw = String(val || '').trim();
       const parts = splitMultiEntries(raw);
-      if (parts.length > 1) {
-        const out = [];
-        parts.forEach(p => out.push(...codeToSlots(p)));
-        return out;
-      }
+      if (parts.length > 1) { const out = []; parts.forEach(p => out.push(...codeToSlots(p))); return out; }
       const k = raw.toUpperCase().replace(/\s+/g, '');
       const slotMap = {
-        'M':   [{ label: '0800 To 1400', hrs: 6 }],
-        'E':   [{ label: '1400 to 2000', hrs: 6 }],
-        'N':   [{ label: '2000 to 0800', hrs: 12 }],
-        'ME':  [{ label: '0800 To 1400', hrs: 6 }, { label: '1400 to 2000', hrs: 6 }],
-        'M+E': [{ label: '0800 To 1400', hrs: 6 }, { label: '1400 to 2000', hrs: 6 }],
-        'EN':  [{ label: '1400 to 2000', hrs: 6 }, { label: '2000 to 0800', hrs: 12 }],
-        'E+N': [{ label: '1400 to 2000', hrs: 6 }, { label: '2000 to 0800', hrs: 12 }],
-        'MN':  [{ label: '0800 To 1400', hrs: 6 }, { label: '2000 to 0800', hrs: 12 }],
-        'M+N': [{ label: '0800 To 1400', hrs: 6 }, { label: '2000 to 0800', hrs: 12 }],
-        'MEN': [{ label: '0800 To 1400', hrs: 6 }, { label: '1400 to 2000', hrs: 6 }, { label: '2000 to 0800', hrs: 12 }],
-        'M+E+N': [{ label: '0800 To 1400', hrs: 6 }, { label: '1400 to 2000', hrs: 6 }, { label: '2000 to 0800', hrs: 12 }],
-        '6':   [{ label: '0800 To 1400', hrs: 6 }],
-        '12':  [{ label: '0800 To 1400', hrs: 6 }, { label: '1400 to 2000', hrs: 6 }],
-        '18':  [{ label: '1400 to 2000', hrs: 6 }, { label: '2000 to 0800', hrs: 12 }],
-        '24':  [{ label: '0800 To 1400', hrs: 6 }, { label: '1400 to 2000', hrs: 6 }, { label: '2000 to 0800', hrs: 12 }]
+        'M': [{ label: '0800-1400', hrs: 6 }], 'E': [{ label: '1400-2000', hrs: 6 }], 'N': [{ label: '2000-0800', hrs: 12 }],
+        'ME': [{ label: '0800-1400', hrs: 6 }, { label: '1400-2000', hrs: 6 }], 'M+E': [{ label: '0800-1400', hrs: 6 }, { label: '1400-2000', hrs: 6 }],
+        'EN': [{ label: '1400-2000', hrs: 6 }, { label: '2000-0800', hrs: 12 }], 'E+N': [{ label: '1400-2000', hrs: 6 }, { label: '2000-0800', hrs: 12 }],
+        'MN': [{ label: '0800-1400', hrs: 6 }, { label: '2000-0800', hrs: 12 }], 'M+N': [{ label: '0800-1400', hrs: 6 }, { label: '2000-0800', hrs: 12 }],
+        'MEN': [{ label: '0800-1400', hrs: 6 }, { label: '1400-2000', hrs: 6 }, { label: '2000-0800', hrs: 12 }],
+        'M+E+N': [{ label: '0800-1400', hrs: 6 }, { label: '1400-2000', hrs: 6 }, { label: '2000-0800', hrs: 12 }],
+        '6': [{ label: '0800-1400', hrs: 6 }], '12': [{ label: '0800-1400', hrs: 6 }, { label: '1400-2000', hrs: 6 }],
+        '18': [{ label: '1400-2000', hrs: 6 }, { label: '2000-0800', hrs: 12 }],
+        '24': [{ label: '0800-1400', hrs: 6 }, { label: '1400-2000', hrs: 6 }, { label: '2000-0800', hrs: 12 }]
       };
       if (slotMap[k]) return slotMap[k];
       const rangeHrs = parseRangeHours(raw);
-      if (rangeHrs !== null) {
-        const cleanLabel = raw.replace(/\s*(?:to|-|–|—)\s*/i, ' to ');
-        return [{ label: cleanLabel, hrs: rangeHrs }];
-      }
+      if (rangeHrs !== null) return [{ label: raw.replace(/\s*(?:to|-|–|—)\s*/i, '-'), hrs: rangeHrs }];
       const num = parseFloat(k);
       return [{ label: raw, hrs: isNaN(num) ? '' : num }];
     }
 
     function getSheetPrintColumns(staff, monthLabel) {
       const days = staff && staff.days;
-      const { mNum, yYear } = getMonthNumberAndYear(monthLabel);
-      const dates = [];
-      const duties = [];
-      const hours = [];
+      const { mNum, yShort } = getMonthNumberAndYear(monthLabel);
+      const dates = [], duties = [], hours = [];
       let computedMonthHrs = 0;
-
       if (Array.isArray(days)) {
         for (let d = 1; d <= 31; d++) {
           const v = days[d - 1];
           if (v !== '' && v !== null && v !== undefined && String(v).trim() !== '0') {
-            const slots = codeToSlots(v);
-            slots.forEach(sl => {
-              dates.push(`<span class="ot-item">${d}.${mNum}.${yYear}</span>`);
-              duties.push(`<span class="ot-item">${sl.label}</span>`);
+            const customPlace = getDayDutyPlace(staff, monthLabel, d);
+            const placeTag = customPlace ? ` (${customPlace})` : '';
+            codeToSlots(v).forEach(sl => {
+              dates.push(`<span class="ot-item">${d}.${mNum}.${yShort}</span>`);
+              duties.push(`<span class="ot-item">${sl.label}${placeTag}</span>`);
               hours.push(`<span class="ot-item">${sl.hrs}</span>`);
               if (typeof sl.hrs === 'number' && !isNaN(sl.hrs)) computedMonthHrs += sl.hrs;
             });
@@ -734,105 +663,61 @@
         }
       }
       if (dates.length) {
-        return {
-          datesHtml: `<div class="ot-stack">${dates.join('')}</div>`,
-          dutiesHtml: `<div class="ot-stack">${duties.join('')}</div>`,
-          hoursHtml: `<div class="ot-stack">${hours.join('')}</div>`,
-          computedMonthHrs
-        };
+        return { datesHtml: `<div class="ot-stack">${dates.join('')}</div>`, dutiesHtml: `<div class="ot-stack">${duties.join('')}</div>`, hoursHtml: `<div class="ot-stack">${hours.join('')}</div>`, computedMonthHrs };
       }
       const hrs = Number(staff && staff.thisMonth) || 0;
-      return {
-        datesHtml: '-',
-        dutiesHtml: '-',
-        hoursHtml: hrs > 0 ? String(hrs) : '-',
-        computedMonthHrs: hrs
-      };
+      return { datesHtml: '-', dutiesHtml: '-', hoursHtml: hrs > 0 ? String(hrs) : '-', computedMonthHrs: hrs };
     }
 
     function printSummary() {
       const q = document.getElementById('search').value.trim().toLowerCase();
       const items = sortItems(getMergedPool().filter(s => !q || [s.pno,s.name,s.dutyPlace,s.desig,s.shift,s._sheet].some(v => String(v||'').toLowerCase().includes(q))));
-
       const hList = holidaysByMonth[currentMonth] || [];
-      const hText = hList.length
-        ? 'Public Holidays / Eid: ' + hList.map(h => `${formatDayDate(h.date, currentMonth)} (${h.title})`).join(', ')
-        : '';
-
+      const hText = hList.length ? 'Public Holidays / Eid: ' + hList.map(h => `${formatDayDate(h.date, currentMonth)} (${h.title})`).join(', ') : '';
       const rowsHtml = items.map((s, idx) => {
         const prev = Number(s.prev) || 0;
         const { datesHtml, dutiesHtml, hoursHtml, computedMonthHrs } = getSheetPrintColumns(s, currentMonth);
-        const colITotal = (s.thisMonth !== undefined && s.thisMonth !== null && s.thisMonth !== '' && !isNaN(Number(s.thisMonth)))
-          ? Number(s.thisMonth)
-          : computedMonthHrs;
+        const colITotal = (s.thisMonth !== undefined && s.thisMonth !== null && s.thisMonth !== '' && !isNaN(Number(s.thisMonth))) ? Number(s.thisMonth) : computedMonthHrs;
         const totalHrs = prev + colITotal;
         const payable = (s.payable !== undefined && s.payable !== null && !isNaN(Number(s.payable))) ? Number(s.payable) : Math.floor(totalHrs / 24) * 24;
         const rem = (s.remaining !== undefined && s.remaining !== null && !isNaN(Number(s.remaining))) ? Number(s.remaining) : (totalHrs - payable);
-        return `
-          <tr>
-            <td>${idx + 1}</td>
-            <td>${s.pno || '-'}</td>
-            <td>${s.name || '-'}</td>
-            <td>${s.desig || '-'}</td>
-            <td>${s.dutyPlace || '-'}</td>
-            <td>${datesHtml}</td>
-            <td>${dutiesHtml}</td>
-            <td>${hoursHtml}</td>
-            <td>${colITotal}</td>
-            <td>${prev}</td>
-            <td class="pay-col">${payable}</td>
-            <td>${rem}</td>
-          </tr>`;
+        return `<tr><td>${idx+1}</td><td>${s.pno||'-'}</td><td>${s.name||'-'}</td><td>${s.desig||'-'}</td><td>${s.dutyPlace||'-'}</td><td>${datesHtml}</td><td>${dutiesHtml}</td><td>${hoursHtml}</td><td>${colITotal}</td><td>${prev}</td><td class="pay-col">${payable}</td><td>${rem}</td></tr>`;
       }).join('');
-
       document.getElementById('printSummarySheet').innerHTML = `
         <table class="sum-table">
           <thead>
-            <tr>
-              <th colspan="12" class="ps-banner-cell">
-                <div class="ps-title">
-                  <h2>Overtime 2027 — ${currentMonth}</h2>
-                </div>
-                ${hText ? `<div class="ps-holidays">${hText}</div>` : ''}
-              </th>
-            </tr>
-            <tr>
-              <th>S.No</th>
-              <th>P.No.</th>
-              <th>Name</th>
-              <th>Desig</th>
-              <th>Duty Place</th>
-              <th>Dated</th>
-              <th>Extra Duty</th>
-              <th>Hours</th>
-              <th>Total Hrs</th>
-              <th>Previous Hrs</th>
-              <th>Payable Hrs</th>
-              <th>Next Balnce</th>
-            </tr>
+            <tr><th colspan="12" class="ps-banner-cell"><div class="ps-title"><h2>Overtime ${sheetYear} — ${currentMonth}</h2></div>${hText ? `<div class="ps-holidays">${hText}</div>` : ''}</th></tr>
+            <tr><th>S.No</th><th>P.No.</th><th>Name</th><th>Desig</th><th>Duty Place</th><th>Dated</th><th>Extra Duty</th><th>Hrs</th><th>Total Hrs</th><th>Prev Hrs</th><th>Payable</th><th>Next Bal</th></tr>
           </thead>
           <tbody>${rowsHtml || '<tr><td colspan="12">No records</td></tr>'}</tbody>
-        </table>
-      `;
+        </table>`;
       window.print();
     }
 
     function loadMonths() {
+      sheetYear = localStorage.getItem(SHEET_YEAR_KEY) || '2027';
+      applyYearTitle();
+      months = [...DEFAULT_MONTHS];
       try {
         const raw = JSON.parse(localStorage.getItem(MONTHS_KEY) || 'null');
-        if (Array.isArray(raw) && raw.length) months = raw;
+        if (Array.isArray(raw) && raw.length) {
+          const cleaned = [];
+          raw.forEach(m => { const c = normalizeMonthOnly(m); if (c && c.toLowerCase() !== 'feburary' && !cleaned.includes(c)) cleaned.push(c); });
+          if (cleaned.length) months = cleaned;
+        }
       } catch {}
-      if (!months.includes(currentMonth)) currentMonth = months[months.length - 1] || 'January 2027';
+      currentMonth = normalizeMonthOnly(currentMonth);
+      if (!months.includes(currentMonth)) currentMonth = months[0] || 'January';
       const sel = document.getElementById('monthSelect');
       sel.innerHTML = months.map(m => `<option value="${m}">${m}</option>`).join('');
       sel.value = currentMonth;
     }
-    function onMonthChange() { currentMonth = document.getElementById('monthSelect').value; renderList(); }
+    function onMonthChange() { currentMonth = normalizeMonthOnly(document.getElementById('monthSelect').value); renderList(); }
     function openAddMonthModal() { if (!requireAdmin()) return; document.getElementById('newMonthInput').value = ''; document.getElementById('monthMsg').textContent = ''; document.getElementById('monthModal').classList.add('open'); }
     function closeAddMonthModal() { document.getElementById('monthModal').classList.remove('open'); }
     async function submitAddMonth() {
       if (!requireAdmin()) return;
-      const m = document.getElementById('newMonthInput').value.trim();
+      const m = normalizeMonthOnly(document.getElementById('newMonthInput').value);
       if (!m) return;
       if (!months.includes(m)) { months.push(m); localStorage.setItem(MONTHS_KEY, JSON.stringify(months)); }
       currentMonth = m; loadMonths();
@@ -858,37 +743,26 @@
       if (sel.value === 'Manual') { inp.style.display = 'block'; if (customVal) inp.value = customVal; }
       else { inp.style.display = 'none'; inp.value = ''; }
     }
-    function getShiftValue(prefix) {
-      const sel = document.getElementById(prefix + 'Shift').value;
-      return sel === 'Manual' ? (document.getElementById(prefix + 'ShiftManual').value.trim() || 'Manual') : sel;
-    }
+    function getShiftValue(prefix) { const sel = document.getElementById(prefix + 'Shift').value; return sel === 'Manual' ? (document.getElementById(prefix + 'ShiftManual').value.trim() || 'Manual') : sel; }
 
     function requireAdmin() { if (isAdmin) return true; openPinModal(); return false; }
-    function toggleAdmin() {
-      if (isAdmin) { isAdmin = false; document.body.classList.remove('is-admin'); document.getElementById('adminBtn').textContent = 'Admin Login'; return; }
-      openPinModal();
-    }
+    function toggleAdmin() { if (isAdmin) { isAdmin = false; document.body.classList.remove('is-admin'); document.getElementById('adminBtn').textContent = 'Admin Login'; return; } openPinModal(); }
     function openPinModal() { document.getElementById('pinInput').value = ''; document.getElementById('pinMsg').textContent = ''; document.getElementById('pinModal').classList.add('open'); }
     function closePinModal() { document.getElementById('pinModal').classList.remove('open'); }
     function verifyPin() {
-      if (document.getElementById('pinInput').value.trim() === ADMIN_PIN) {
-        isAdmin = true; document.body.classList.add('is-admin'); document.getElementById('adminBtn').textContent = 'Admin Logout'; closePinModal();
-      } else { document.getElementById('pinMsg').style.color = '#b91c1c'; document.getElementById('pinMsg').textContent = 'Invalid PIN.'; }
+      if (document.getElementById('pinInput').value.trim() === ADMIN_PIN) { isAdmin = true; document.body.classList.add('is-admin'); document.getElementById('adminBtn').textContent = 'Admin Logout'; closePinModal(); }
+      else { document.getElementById('pinMsg').style.color = '#b91c1c'; document.getElementById('pinMsg').textContent = 'Invalid PIN.'; }
     }
 
     function normalizeDayValue(val) {
       if (val === '' || val === null || val === undefined) return '';
       const raw = String(val).trim();
       const parts = splitMultiEntries(raw);
-      if (parts.length > 1) {
-        return parts.map(p => p.replace(/\s*(?:to|-|–|—)\s*/i, ' to ')).join(', ');
-      }
+      if (parts.length > 1) return parts.map(p => p.replace(/\s*(?:to|-|–|—)\s*/i, ' to ')).join(', ');
       const str = raw.toLowerCase().replace(/\s+/g, '');
       const map = {
-        'm':'M','e':'E','n':'N',
-        'me':'ME','m+e':'ME','em':'ME','e+m':'ME',
-        'en':'EN','e+n':'EN','ne':'EN','n+e':'EN',
-        'mn':'MN','m+n':'MN','nm':'MN','n+m':'MN',
+        'm':'M','e':'E','n':'N','me':'ME','m+e':'ME','em':'ME','e+m':'ME',
+        'en':'EN','e+n':'EN','ne':'EN','n+e':'EN','mn':'MN','m+n':'MN','nm':'MN','n+m':'MN',
         'men':'MEN','m+e+n':'MEN','mne':'MEN','emn':'MEN','enm':'MEN','nme':'MEN','nem':'MEN'
       };
       if (Object.prototype.hasOwnProperty.call(map, str)) return map[str];
@@ -909,18 +783,15 @@
       setSyncing(true, `Syncing ${queue.length} pending change(s)...`);
       const remaining = [];
       for (const item of queue) {
-        try {
-          const res = await fetch(API_URL, { method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify(item) });
-          const json = await res.json();
-          if (!json.ok) remaining.push(item);
-        } catch { remaining.push(item); }
+        try { const res = await fetch(API_URL, { method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify(item) }); const json = await res.json(); if (!json.ok) remaining.push(item); }
+        catch { remaining.push(item); }
       }
       setQueue(remaining); setSyncing(false);
       if (!remaining.length) await loadData(false);
     }
 
     async function loadData(showLoading = true) {
-      loadMonths(); loadHolidays(); loadCache();
+      loadMonths(); loadHolidays(); loadDayDutyMap(); loadCache();
       if ((allData[TAB_TECH]?.length || allData[TAB_GA]?.length) && showLoading) renderList();
       else if (showLoading) document.getElementById('list').innerHTML = '<div class="meta" style="text-align:center; padding:24px; grid-column:1/-1;">Loading staff...</div>';
       if (!navigator.onLine) { setSyncing(false); renderList(); return; }
@@ -928,7 +799,16 @@
       try {
         const res = await fetch(API_URL, { cache: 'no-store' });
         const json = await res.json();
-        if (json.ok) { allData = json.data || { [TAB_TECH]: [], [TAB_GA]: [] }; saveCache(); renderList(); await flushQueue(); }
+        if (json.ok) {
+          allData = json.data || { [TAB_TECH]: [], [TAB_GA]: [] };
+          if (json.year) { sheetYear = String(json.year); localStorage.setItem(SHEET_YEAR_KEY, sheetYear); }
+          if (Array.isArray(json.months) && json.months.length) {
+            months = json.months.map(normalizeMonthOnly).filter(Boolean);
+            localStorage.setItem(MONTHS_KEY, JSON.stringify(months));
+          }
+          loadMonths();
+          saveCache(); renderList(); await flushQueue();
+        }
       } catch { renderList(); }
       finally { setSyncing(false); }
     }
@@ -942,7 +822,6 @@
       const ga = (allData[TAB_GA] || []).map(s => ({ ...s, _sheet: TAB_GA }));
       return currentTab === TAB_TECH ? tech : currentTab === TAB_GA ? ga : [...tech, ...ga];
     }
-
     function sortItems(items) {
       const by = document.getElementById('sortBy').value;
       return [...items].sort((a, b) => {
@@ -986,68 +865,28 @@
       if (!requireAdmin()) return;
       const val = parseFloat(document.getElementById(inputId).value) || 0;
       const s = (allData[sheet] || []).find(x => x.row === row); if (!s) return;
-
       s.prev = val;
       const total = val + (Number(s.thisMonth) || 0);
       s.payable = Math.floor(total / 24) * 24;
       s.remaining = Math.round((total - s.payable) * 100) / 100;
-      saveCache();
-      renderList();
-
-      const payload = {
-        action: 'editStaff',
-        sheet,
-        row,
-        allowPrevUpdate: true,
-        staff: {
-          pno: s.pno,
-          name: s.name,
-          desig: s.desig,
-          dutyPlace: s.dutyPlace,
-          shift: s.shift,
-          prev: val
-        }
-      };
-
-      if (!navigator.onLine) {
-        const q = getQueue();
-        q.push(payload);
-        setQueue(q);
-        return;
-      }
-
+      saveCache(); renderList();
+      const payload = { action: 'editStaff', sheet, row, allowPrevUpdate: true, staff: { pno: s.pno, name: s.name, desig: s.desig, dutyPlace: s.dutyPlace, shift: s.shift, prev: val } };
+      if (!navigator.onLine) { const q = getQueue(); q.push(payload); setQueue(q); return; }
       setSyncing(true, 'Saving previous hours...');
-      try {
-        const res = await fetch(API_URL, {
-          method: 'POST',
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify(payload)
-        });
-        const json = await res.json();
-        if (json && json.ok) {
-          await loadData(false);
-        }
-      } catch {
-        const q = getQueue();
-        q.push(payload);
-        setQueue(q);
-      } finally {
-        setSyncing(false);
-      }
+      try { const res = await fetch(API_URL, { method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify(payload) }); const json = await res.json(); if (json && json.ok) await loadData(false); }
+      catch { const q = getQueue(); q.push(payload); setQueue(q); }
+      finally { setSyncing(false); }
     }
 
-    function clearEntryInputs() {
-      document.getElementById('rangeStart').value = '';
-      document.getElementById('rangeEnd').value = '';
-    }
-
+    function clearEntryInputs() { document.getElementById('rangeStart').value = ''; document.getElementById('rangeEnd').value = ''; document.getElementById('dayDutyInput').value = ''; }
     function openEntryModal(sheet, row) {
       selectedStaff = (allData[sheet] || []).find(s => s.row === row); if (!selectedStaff) return;
       selectedStaff._sheet = sheet;
       document.getElementById('mName').textContent = selectedStaff.name;
-      document.getElementById('mMeta').textContent = `${currentMonth} · ${sheet} · P.No: ${selectedStaff.pno} · ${selectedStaff.desig} · ${selectedStaff.shift} · ${selectedStaff.dutyPlace}`;
+      document.getElementById('mMeta').textContent = `${currentMonth} ${sheetYear} · ${sheet} · P.No: ${selectedStaff.pno} · ${selectedStaff.desig} · ${selectedStaff.shift} · ${selectedStaff.dutyPlace}`;
       document.getElementById('saveMsg').textContent = '';
       clearEntryInputs();
+      document.getElementById('dayDutyInput').value = getDayDutyPlace(selectedStaff, currentMonth, selectedDay);
       updateModalStats(); renderDays(); document.getElementById('entryModal').classList.add('open');
     }
     function closeEntryModal() { document.getElementById('entryModal').classList.remove('open'); }
@@ -1065,18 +904,19 @@
       for (let d = 1; d <= 31; d++) {
         const val = selectedStaff.days[d - 1]; const hasVal = val !== '' && val !== null && val !== undefined;
         const shown = hasVal ? formatPlusCode(val) : '-';
-        html += `<button type="button" class="day-btn ${d===selectedDay?'selected':''} ${hasVal?'filled':''}" onclick="selectDay(${d})">${d}<br><strong>${shown}</strong></button>`;
+        const hasDuty = Boolean(getDayDutyPlace(selectedStaff, currentMonth, d));
+        html += `<button type="button" class="day-btn ${d===selectedDay?'selected':''} ${hasVal?'filled':''}" onclick="selectDay(${d})">${d}${hasDuty?'*':''}<br><strong>${shown}</strong></button>`;
       }
       document.getElementById('daysGrid').innerHTML = html;
     }
-    function selectDay(d) { selectedDay = d; clearEntryInputs(); renderDays(); }
+    function selectDay(d) { selectedDay = d; clearEntryInputs(); document.getElementById('dayDutyInput').value = getDayDutyPlace(selectedStaff, currentMonth, selectedDay); renderDays(); }
     function saveCustom() {
-      const start = document.getElementById('rangeStart').value.trim();
-      const end = document.getElementById('rangeEnd').value.trim();
-      if (!start && !end) return;
-      const raw = (start && end) ? `${start} to ${end}` : (start || end);
-      clearEntryInputs();
-      saveCode(raw, false);
+      const start = document.getElementById('rangeStart').value.trim(), end = document.getElementById('rangeEnd').value.trim(), dayDutyVal = document.getElementById('dayDutyInput').value.trim();
+      if (!start && !end) {
+        if (selectedStaff) { setDayDutyPlace(selectedStaff, currentMonth, selectedDay, dayDutyVal); renderDays(); document.getElementById('saveMsg').style.color = '#15803d'; document.getElementById('saveMsg').textContent = dayDutyVal ? `Updated Day ${selectedDay} duty place: ${dayDutyVal}` : `Cleared Day ${selectedDay} duty place override`; }
+        return;
+      }
+      saveCode((start && end) ? `${start} to ${end}` : (start || end), false);
     }
 
     async function saveCode(val, isClear) {
@@ -1085,33 +925,23 @@
       const msg = document.getElementById('saveMsg');
       const displayVal = isClear ? '' : normalizeDayValue(val);
       const calcHrs = isClear ? 0 : computeEntryHours(displayVal);
+      const dayDutyVal = isClear ? '' : document.getElementById('dayDutyInput').value.trim();
       const sheet = selectedStaff._sheet || TAB_TECH;
       const prevValBackup = selectedStaff.days[selectedDay - 1];
-      const prevStatsBackup = {
-        thisMonth: selectedStaff.thisMonth,
-        payable: selectedStaff.payable,
-        remaining: selectedStaff.remaining
-      };
-      const payload = {
-        action: 'saveDay',
-        sheet,
-        row: selectedStaff.row,
-        day: selectedDay,
-        value: isClear ? '' : displayVal,
-        range: isClear ? '' : displayVal,
-        hours: calcHrs,
-        month: currentMonth
-      };
+      const prevStatsBackup = { thisMonth: selectedStaff.thisMonth, payable: selectedStaff.payable, remaining: selectedStaff.remaining };
 
+      if (isClear) setDayDutyPlace(selectedStaff, currentMonth, selectedDay, '');
+      else setDayDutyPlace(selectedStaff, currentMonth, selectedDay, dayDutyVal);
+
+      const payload = { action:'saveDay', sheet, row:selectedStaff.row, day:selectedDay, value:isClear?'':displayVal, range:isClear?'':displayVal, hours:calcHrs, dutyPlace:dayDutyVal, month:currentMonth };
       selectedStaff.days[selectedDay - 1] = displayVal;
       const localMonthHrs = computeMonthHoursFromDays(selectedStaff.days);
-      const prevHrs = Number(selectedStaff.prev) || 0;
-      const localTotal = prevHrs + localMonthHrs;
+      const localTotal = (Number(selectedStaff.prev) || 0) + localMonthHrs;
       selectedStaff.thisMonth = localMonthHrs;
       selectedStaff.payable = Math.floor(localTotal / 24) * 24;
       selectedStaff.remaining = Math.round((localTotal - selectedStaff.payable) * 100) / 100;
-      saveCache(); updateModalStats(); renderDays(); renderList();
-      clearEntryInputs();
+      saveCache(); updateModalStats(); renderDays(); renderList(); clearEntryInputs();
+      document.getElementById('dayDutyInput').value = getDayDutyPlace(selectedStaff, currentMonth, selectedDay);
 
       if (!navigator.onLine) { const q = getQueue(); q.push(payload); setQueue(q); msg.style.color='#92400e'; msg.textContent='Queued offline.'; return; }
       setSyncing(true, `Saving Day ${selectedDay}...`);
@@ -1120,34 +950,16 @@
         const json = await res.json();
         if (json.ok) {
           if (json.formulaProtected) {
-            selectedStaff.days[selectedDay - 1] = prevValBackup;
-            selectedStaff.thisMonth = prevStatsBackup.thisMonth;
-            selectedStaff.payable = prevStatsBackup.payable;
-            selectedStaff.remaining = prevStatsBackup.remaining;
+            selectedStaff.days[selectedDay - 1] = prevValBackup; Object.assign(selectedStaff, prevStatsBackup);
             saveCache(); updateModalStats(); renderDays(); renderList();
-            msg.style.color = '#d97706';
-            msg.textContent = `Day ${selectedDay} is protected/formula in Google Sheet — kept unchanged.`;
+            msg.style.color='#d97706'; msg.textContent=`Day ${selectedDay} is protected/formula in Google Sheet — kept unchanged.`;
             return;
           }
-
           const isRangeVal = /\d{1,4}\s*(?:to|-|–|—)\s*\d{1,4}/i.test(String(displayVal));
-          if (isClear) selectedStaff.days[selectedDay - 1] = '';
-          else if (!isRangeVal && json.hours !== '' && json.hours !== undefined && json.hours !== null) {
-            selectedStaff.days[selectedDay - 1] = json.hours;
-          } else {
-            selectedStaff.days[selectedDay - 1] = displayVal;
-          }
-
-          if (json.thisMonth !== undefined && json.thisMonth !== null && !isNaN(Number(json.thisMonth))) {
-            selectedStaff.thisMonth = Number(json.thisMonth);
-          }
-          if (json.payable !== undefined && json.payable !== null && !isNaN(Number(json.payable))) {
-            selectedStaff.payable = Number(json.payable);
-          }
-          if (json.remaining !== undefined && json.remaining !== null && !isNaN(Number(json.remaining))) {
-            selectedStaff.remaining = Number(json.remaining);
-          }
-
+          selectedStaff.days[selectedDay - 1] = isClear ? '' : (!isRangeVal && json.hours !== '' && json.hours !== undefined && json.hours !== null ? json.hours : displayVal);
+          if (!isNaN(Number(json.thisMonth))) selectedStaff.thisMonth = Number(json.thisMonth);
+          if (!isNaN(Number(json.payable))) selectedStaff.payable = Number(json.payable);
+          if (!isNaN(Number(json.remaining))) selectedStaff.remaining = Number(json.remaining);
           saveCache(); updateModalStats(); renderDays(); renderList();
           msg.style.color='#15803d'; msg.textContent=`Saved Day ${selectedDay} = ${formatPlusCode(selectedStaff.days[selectedDay - 1]) || 'Cleared'} (${calcHrs}h)`;
         }
@@ -1162,11 +974,7 @@
       const payload = { action:'addStaff', sheet:document.getElementById('newSheet').value, staff:{ pno:document.getElementById('newPno').value.trim(), name:document.getElementById('newName').value.trim(), desig:document.getElementById('newDesig').value.trim(), dutyPlace:document.getElementById('newDuty').value.trim(), shift:getShiftValue('new'), prev:0 } };
       if (!payload.staff.pno || !payload.staff.name) { document.getElementById('addMsg').textContent='P.No. and Name required.'; return; }
       setSyncing(true, 'Adding staff...');
-      try {
-        const res = await fetch(API_URL, { method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify(payload) });
-        const json = await res.json();
-        if (json.ok) { ['newPno','newName','newDesig','newDuty','newShiftManual'].forEach(id=>document.getElementById(id).value=''); closeAddModal(); await loadData(false); }
-      } finally { setSyncing(false); }
+      try { const res = await fetch(API_URL, { method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify(payload) }); const json = await res.json(); if (json.ok) { ['newPno','newName','newDesig','newDuty','newShiftManual'].forEach(id=>document.getElementById(id).value=''); closeAddModal(); await loadData(false); } } finally { setSyncing(false); }
     }
 
     function openEditWindow() { if (!requireAdmin()) return; editTarget = null; document.getElementById('editSearch').value = ''; document.getElementById('editFormFields').style.display = 'none'; document.getElementById('editSheetLabel').textContent = '-'; document.getElementById('editMsg').textContent = ''; renderEditSearchResults(); document.getElementById('editModal').classList.add('open'); }
